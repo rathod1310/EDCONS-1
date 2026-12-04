@@ -1,0 +1,117 @@
+{% extends "templates/web.html" %}
+
+{% block title %}Dashboard – EDCons Foundry{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/edcon_foundry/css/foundry_web.css">
+<style>
+.viz-root { --surface-1:#ffffff; --text-primary:#191919; --text-secondary:#666666; --grid:#ececec;
+	--series-1:#257de0; --series-2:#f47230; --series-3:#00b894; }
+.fdy-qc { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; }
+.fdy-qc a { display:flex; justify-content:space-between; padding:10px 12px; border:1px solid var(--fdy-line); border-radius:10px;
+	color:var(--fdy-ink); text-decoration:none; background:#fff; }
+.fdy-qc b { font-variant-numeric:tabular-nums; }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="fdy-wrap viz-root">
+	<div class="fdy-head">
+		<div class="fdy-brand">
+			<div class="fdy-logo"><span></span></div>
+			<div><h1>Management Dashboard</h1><p id="range">Last 30 days</p></div>
+		</div>
+		<div class="fdy-nav">
+			<a href="/foundry">Home</a><a href="/foundry/scan">Scan</a><a class="active" href="/foundry/reports">Dashboard</a>
+		</div>
+	</div>
+
+	<div class="fdy-card fdy-filter">
+		<label>From <input type="date" id="f"></label>
+		<label>To <input type="date" id="t"></label>
+		<button class="fdy-btn" id="apply">Apply</button>
+		<span style="flex:1"></span>
+		<a class="fdy-btn ghost" href="/app/query-report/Foundry Heat Traceability">Heat traceability</a>
+		<a class="fdy-btn ghost" href="/app/query-report/Foundry Work Order Profitability">Profitability</a>
+	</div>
+
+	<div class="fdy-kpis" id="kpis"></div>
+
+	<div class="fdy-charts">
+		<div class="fdy-card"><h2>Daily melting (kg)</h2><canvas id="c_melt" aria-label="Daily charge and molten metal"></canvas></div>
+		<div class="fdy-card"><h2>Rejection by defect (pcs)</h2><canvas id="c_def" aria-label="Rejections by defect"></canvas></div>
+		<div class="fdy-card"><h2>Good castings: machine vs manual</h2><canvas id="c_method"></canvas></div>
+		<div class="fdy-card" id="cust_card" style="display:none"><h2>Customer gross margin %</h2><canvas id="c_cust"></canvas></div>
+		<div class="fdy-card" id="mark_card" style="display:none"><h2>Margin % by marking A / B / C</h2><canvas id="c_mark"></canvas></div>
+	</div>
+
+	<div class="fdy-section-title">Quality – pending</div>
+	<div class="fdy-qc" id="qc"></div>
+
+	<div class="fdy-section-title">Recent heats</div>
+	<div class="fdy-card" style="overflow:auto"><table class="fdy-table" id="heats"></table></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+	document.body.classList.add("fdy");
+	const $ = s => document.querySelector(s);
+	const css = n => getComputedStyle($(".viz-root")).getPropertyValue(n).trim();
+	const esc = v => (v ?? "–").toString().replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+	const fmt = (v, money) => money ? "₹ " + Math.round(v).toLocaleString("en-IN") : (+v).toLocaleString("en-IN", {maximumFractionDigits: 2});
+	const charts = {};
+	const QC_LINKS = {"Raw Material QC": "/app/foundry-rm-inspection?docstatus=0", "Heat QC": "/app/foundry-heat-register?status=Heat%20QC%20Pending",
+		"QTM Testing": "/app/foundry-test-bar-register?test_status=Pending", "Open NCR": "/app/foundry-non-conformance-report?docstatus=0",
+		"Final QC (draft)": "/app/foundry-final-qc?docstatus=0", "Visual Inspection (draft)": "/app/foundry-visual-inspection?docstatus=0",
+		"Load Test (draft)": "/app/foundry-load-test?docstatus=0", "Mould Inspection (draft)": "/app/foundry-mould-inspection?docstatus=0"};
+
+	function chart(id, type, labels, datasets, opts) {
+		if (charts[id]) charts[id].destroy();
+		const grid = css("--grid"), ink = css("--text-secondary");
+		charts[id] = new Chart($("#" + id), {
+			type, data: {labels, datasets},
+			options: Object.assign({
+				responsive: true, maintainAspectRatio: false, animation: false,
+				interaction: {mode: type === "line" ? "index" : "nearest", intersect: false},
+				plugins: {legend: {display: datasets.length > 1, labels: {color: ink, boxWidth: 12}}},
+				scales: {x: {grid: {display: false}, ticks: {color: ink}}, y: {beginAtZero: true, grid: {color: grid}, ticks: {color: ink}}},
+			}, opts || {}),
+		});
+		$("#" + id).parentElement.style.height = "320px";
+	}
+	const bar = (label, data, color) => ({label, data, backgroundColor: color, borderRadius: 4, borderSkipped: "start", maxBarThickness: 36});
+	const line = (label, data, color) => ({label, data, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 3, tension: 0.2});
+
+	async function load() {
+		const q = new URLSearchParams({from_date: $("#f").value, to_date: $("#t").value});
+		const r = await fetch("/api/method/edcon_foundry.api.dashboard.get_dashboard?" + q, {headers: {Accept: "application/json"}});
+		const j = await r.json();
+		if (!r.ok) { $("#kpis").innerHTML = `<div class="fdy-msg bad">You do not have access to the dashboard.</div>`; return; }
+		const d = j.message;
+		$("#f").value = d.from_date; $("#t").value = d.to_date;
+		$("#range").textContent = `${d.from_date} → ${d.to_date}`;
+		$("#kpis").innerHTML = d.kpis.map(k => `<div class="fdy-kpi"><small>${esc(k.label)}</small><div>${fmt(k.value, k.money)}${k.suffix || ""}</div></div>`).join("");
+		const s1 = css("--series-1"), s2 = css("--series-2");
+		chart("c_melt", "line", d.melt_trend.labels, [line("Charged", d.melt_trend.charge, s2), line("Molten", d.melt_trend.molten, s1)]);
+		chart("c_def", "bar", d.defects.labels, [bar("Rejected / rework pcs", d.defects.values, s1)], {indexAxis: "y",
+			scales: {x: {beginAtZero: true, grid: {color: css("--grid")}}, y: {grid: {display: false}}}});
+		chart("c_method", "bar", d.method.labels, [bar("Good castings", d.method.values, s1)]);
+		if (d.show_money && d.customers) {
+			$("#cust_card").style.display = $("#mark_card").style.display = "";
+			chart("c_cust", "bar", d.customers.labels, [bar("Gross margin %", d.customers.margin_pct, s1)]);
+			chart("c_mark", "bar", d.markings.labels, [bar("Gross margin %", d.markings.margin_pct, s1)]);
+		}
+		$("#qc").innerHTML = Object.entries(d.qc_pending).map(([k, v]) =>
+			`<a href="${QC_LINKS[k] || "#"}"><span>${esc(k)}</span><b>${v}</b></a>`).join("");
+		$("#heats").innerHTML = `<tr><th>Heat</th><th>Grade</th><th>Recovery %</th><th>Pour utilisation %</th><th>Heat QC</th><th>QTM</th></tr>` +
+			d.heats.map(h => `<tr><td><a href="/foundry/scan?code=${encodeURIComponent(h.name)}">${esc(h.name)}</a></td><td>${esc(h.metal_grade)}</td>
+				<td>${fmt(h.metal_recovery_pct || 0)}</td><td>${fmt(h.pouring_utilization_pct || 0)}</td><td>${esc(h.heat_qc_status)}</td><td>${esc(h.mech_test_status)}</td></tr>`).join("");
+	}
+	$("#apply").onclick = load;
+	load();
+})();
+</script>
+{% endblock %}

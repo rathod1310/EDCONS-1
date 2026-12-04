@@ -1,0 +1,351 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "RMQC-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "purchase_receipt",
+  "pr_item",
+  "supplier",
+  "company",
+  "cb_48",
+  "inspection_date",
+  "inspector",
+  "status",
+  "sb_material_49",
+  "item_code",
+  "item_name",
+  "material_type",
+  "batch_no",
+  "supplier_batch_no",
+  "cb_50",
+  "received_qty",
+  "uom",
+  "actual_weight",
+  "hold_warehouse",
+  "sb_inspection_51",
+  "template",
+  "sample_no",
+  "certificate_reference",
+  "certificate",
+  "cb_52",
+  "visual_inspection",
+  "contamination",
+  "material_condition",
+  "readings",
+  "sb_decision_53",
+  "approved_qty",
+  "rejected_qty",
+  "cb_54",
+  "remarks",
+  "stock_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "purchase_receipt",
+   "fieldtype": "Link",
+   "label": "Purchase Receipt",
+   "options": "Purchase Receipt",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pr_item",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "PR Item Row",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_48",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "inspection_date",
+   "fieldtype": "Date",
+   "label": "Inspection Date",
+   "reqd": 1
+  },
+  {
+   "default": "__user",
+   "fieldname": "inspector",
+   "fieldtype": "Link",
+   "label": "Inspector",
+   "options": "User"
+  },
+  {
+   "bold": 1,
+   "default": "QC Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "QC Pending\nApproved\nPartially Approved\nRejected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_material_49",
+   "fieldtype": "Section Break",
+   "label": "Material"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Material Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "material_type",
+   "fieldtype": "Data",
+   "label": "Material Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Internal Batch",
+   "options": "Batch",
+   "read_only": 1
+  },
+  {
+   "fieldname": "supplier_batch_no",
+   "fieldtype": "Data",
+   "label": "Supplier Batch / Heat No."
+  },
+  {
+   "fieldname": "cb_50",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "received_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Received Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "actual_weight",
+   "fieldtype": "Float",
+   "label": "Actual Weighed (kg)"
+  },
+  {
+   "fieldname": "hold_warehouse",
+   "fieldtype": "Link",
+   "label": "Held In",
+   "options": "Warehouse",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_inspection_51",
+   "fieldtype": "Section Break",
+   "label": "Inspection"
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "label": "QC Template",
+   "options": "Foundry QC Template"
+  },
+  {
+   "fieldname": "sample_no",
+   "fieldtype": "Data",
+   "label": "Sample No."
+  },
+  {
+   "fieldname": "certificate_reference",
+   "fieldtype": "Data",
+   "label": "Supplier Certificate Ref."
+  },
+  {
+   "fieldname": "certificate",
+   "fieldtype": "Attach",
+   "label": "Certificate"
+  },
+  {
+   "fieldname": "cb_52",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "visual_inspection",
+   "fieldtype": "Select",
+   "label": "Visual Inspection",
+   "options": "\nOK\nNot OK"
+  },
+  {
+   "fieldname": "contamination",
+   "fieldtype": "Select",
+   "label": "Contamination",
+   "options": "\nNone\nMinor\nMajor"
+  },
+  {
+   "fieldname": "material_condition",
+   "fieldtype": "Data",
+   "label": "Material Condition"
+  },
+  {
+   "fieldname": "readings",
+   "fieldtype": "Table",
+   "label": "Readings (chemistry / parameters)",
+   "options": "Foundry QC Reading"
+  },
+  {
+   "fieldname": "sb_decision_53",
+   "fieldtype": "Section Break",
+   "label": "Decision"
+  },
+  {
+   "bold": 1,
+   "fieldname": "approved_qty",
+   "fieldtype": "Float",
+   "label": "Approved Qty"
+  },
+  {
+   "fieldname": "rejected_qty",
+   "fieldtype": "Float",
+   "label": "Rejected Qty"
+  },
+  {
+   "fieldname": "cb_54",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Release Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry RM Inspection",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry RM Inspection",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Raw Material QC Inspector",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Store Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "item_code",
+ "track_changes": 1
+}

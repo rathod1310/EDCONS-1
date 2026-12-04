@@ -1,0 +1,375 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "VQC-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "work_order",
+  "item_code",
+  "marking",
+  "batch_no",
+  "heat",
+  "company",
+  "cb_123",
+  "stage",
+  "operation",
+  "inspection_datetime",
+  "inspector",
+  "available_qty",
+  "sb_quantities_124",
+  "inspected_qty",
+  "passed_qty",
+  "cb_125",
+  "rework_qty",
+  "hold_qty",
+  "rejected_qty",
+  "result",
+  "sb_checks_126",
+  "chk_cracks",
+  "chk_blowholes",
+  "chk_porosity",
+  "chk_sand_inclusion",
+  "chk_shrinkage",
+  "cb_127",
+  "chk_cold_shut",
+  "chk_misrun",
+  "chk_shape",
+  "chk_grinding",
+  "chk_paint",
+  "chk_note",
+  "sb_defects_128",
+  "defects",
+  "photo",
+  "remarks",
+  "reject_stock_entry",
+  "ncr",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Work Order",
+   "options": "Foundry Work Order",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "work_order.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.marking",
+   "fieldname": "marking",
+   "fieldtype": "Data",
+   "label": "Marking",
+   "read_only": 1
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Casting Batch",
+   "options": "Batch",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "batch_no.fdy_heat",
+   "fieldname": "heat",
+   "fieldtype": "Data",
+   "label": "Heat No.",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_123",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Stage",
+   "options": "After Shakeout\nAfter Operation\nFinal",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.stage=='After Operation'",
+   "fieldname": "operation",
+   "fieldtype": "Link",
+   "label": "After Operation",
+   "options": "Foundry Operation Master"
+  },
+  {
+   "default": "Now",
+   "fieldname": "inspection_datetime",
+   "fieldtype": "Datetime",
+   "label": "Inspected On"
+  },
+  {
+   "default": "__user",
+   "fieldname": "inspector",
+   "fieldtype": "Link",
+   "label": "Inspector",
+   "options": "User"
+  },
+  {
+   "fieldname": "available_qty",
+   "fieldtype": "Float",
+   "label": "Awaiting Inspection",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_quantities_124",
+   "fieldtype": "Section Break",
+   "label": "Quantities"
+  },
+  {
+   "bold": 1,
+   "fieldname": "inspected_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Inspected Qty",
+   "reqd": 1
+  },
+  {
+   "fieldname": "passed_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Pass"
+  },
+  {
+   "fieldname": "cb_125",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rework_qty",
+   "fieldtype": "Float",
+   "label": "Rework"
+  },
+  {
+   "fieldname": "hold_qty",
+   "fieldtype": "Float",
+   "label": "Hold"
+  },
+  {
+   "fieldname": "rejected_qty",
+   "fieldtype": "Float",
+   "label": "Fail / Reject"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Result",
+   "no_copy": 1,
+   "options": "\nPass\nPartial\nFail\nHold",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_checks_126",
+   "fieldtype": "Section Break",
+   "label": "Checks"
+  },
+  {
+   "fieldname": "chk_cracks",
+   "fieldtype": "Check",
+   "label": "Surface Cracks"
+  },
+  {
+   "fieldname": "chk_blowholes",
+   "fieldtype": "Check",
+   "label": "Blow Holes"
+  },
+  {
+   "fieldname": "chk_porosity",
+   "fieldtype": "Check",
+   "label": "Porosity"
+  },
+  {
+   "fieldname": "chk_sand_inclusion",
+   "fieldtype": "Check",
+   "label": "Sand Inclusion"
+  },
+  {
+   "fieldname": "chk_shrinkage",
+   "fieldtype": "Check",
+   "label": "Shrinkage"
+  },
+  {
+   "fieldname": "cb_127",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chk_cold_shut",
+   "fieldtype": "Check",
+   "label": "Cold Shut"
+  },
+  {
+   "fieldname": "chk_misrun",
+   "fieldtype": "Check",
+   "label": "Misrun"
+  },
+  {
+   "fieldname": "chk_shape",
+   "fieldtype": "Check",
+   "label": "Shape / Dimensional Appearance"
+  },
+  {
+   "fieldname": "chk_grinding",
+   "fieldtype": "Check",
+   "label": "Grinding Quality"
+  },
+  {
+   "fieldname": "chk_paint",
+   "fieldtype": "Check",
+   "label": "Paint Finish"
+  },
+  {
+   "fieldname": "chk_note",
+   "fieldtype": "HTML",
+   "label": "Note",
+   "options": "<small class='text-muted'>Tick a box = defect observed. Record quantities per defect below.</small>"
+  },
+  {
+   "fieldname": "sb_defects_128",
+   "fieldtype": "Section Break",
+   "label": "Defects"
+  },
+  {
+   "fieldname": "defects",
+   "fieldtype": "Table",
+   "label": "Defects",
+   "options": "Foundry Defect Detail"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Inspection Photo"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Inspector Remarks"
+  },
+  {
+   "fieldname": "reject_stock_entry",
+   "fieldtype": "Link",
+   "label": "Rejection Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ncr",
+   "fieldtype": "Link",
+   "label": "NCR",
+   "no_copy": 1,
+   "options": "Foundry Non Conformance Report",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry Visual Inspection",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Visual Inspection",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Visual QC Inspector",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "work_order",
+ "track_changes": 1
+}

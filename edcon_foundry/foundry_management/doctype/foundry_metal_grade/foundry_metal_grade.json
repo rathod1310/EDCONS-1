@@ -1,0 +1,246 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:grade_name",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "grade_name",
+  "standard",
+  "metal_type",
+  "cb_14",
+  "molten_item",
+  "expected_yield_pct",
+  "enabled",
+  "sb_temperature_15",
+  "min_pour_temp",
+  "cb_16",
+  "max_pour_temp",
+  "sb_chemical_composition_limits_17",
+  "chemistry",
+  "sb_mechanical_qtm_requirements_18",
+  "qtm_required",
+  "mechanical",
+  "sb_scrap_compatibility_19",
+  "compatible_grades"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "grade_name",
+   "fieldtype": "Data",
+   "label": "Grade Name / Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "standard",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Standard (e.g. IS 210 FG 260 / IS 1865 SG 500/7)"
+  },
+  {
+   "default": "Grey Cast Iron",
+   "fieldname": "metal_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Metal Type",
+   "options": "Grey Cast Iron\nDuctile Iron (SG)\nSteel\nAlloy Cast Iron\nAlloy Ductile Iron\nOther"
+  },
+  {
+   "fieldname": "cb_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "molten_item",
+   "fieldtype": "Link",
+   "label": "Molten Metal Item (auto)",
+   "no_copy": 1,
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "default": "94",
+   "fieldname": "expected_yield_pct",
+   "fieldtype": "Float",
+   "label": "Expected Melt Recovery %"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "sb_temperature_15",
+   "fieldtype": "Section Break",
+   "label": "Temperature"
+  },
+  {
+   "fieldname": "min_pour_temp",
+   "fieldtype": "Float",
+   "label": "Min Pouring Temp (°C)"
+  },
+  {
+   "fieldname": "cb_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_pour_temp",
+   "fieldtype": "Float",
+   "label": "Max Pouring Temp (°C)"
+  },
+  {
+   "fieldname": "sb_chemical_composition_limits_17",
+   "fieldtype": "Section Break",
+   "label": "Chemical Composition Limits"
+  },
+  {
+   "fieldname": "chemistry",
+   "fieldtype": "Table",
+   "label": "Chemistry",
+   "options": "Foundry Grade Element"
+  },
+  {
+   "fieldname": "sb_mechanical_qtm_requirements_18",
+   "fieldtype": "Section Break",
+   "label": "Mechanical (QTM) Requirements"
+  },
+  {
+   "fieldname": "qtm_required",
+   "fieldtype": "Check",
+   "label": "QTM Testing Mandatory for this Grade"
+  },
+  {
+   "fieldname": "mechanical",
+   "fieldtype": "Table",
+   "label": "Mechanical Parameters",
+   "options": "Foundry Grade Test Parameter"
+  },
+  {
+   "fieldname": "sb_scrap_compatibility_19",
+   "fieldtype": "Section Break",
+   "label": "Scrap Compatibility"
+  },
+  {
+   "fieldname": "compatible_grades",
+   "fieldtype": "Table",
+   "label": "Scrap from these grades may be charged",
+   "options": "Foundry Compatible Grade"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Metal Grade",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Furnace Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Planner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Heat QC Inspector",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "QTM Testing Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Melting Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Executive",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1
+  }
+ ],
+ "search_fields": "standard,metal_type",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

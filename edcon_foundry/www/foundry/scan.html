@@ -1,0 +1,179 @@
+{% extends "templates/web.html" %}
+
+{% block title %}Scan – EDCons Foundry{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/edcon_foundry/css/foundry_web.css">
+{% endblock %}
+
+{% block page_content %}
+<div class="fdy-wrap">
+	<div class="fdy-head">
+		<div class="fdy-brand">
+			<div class="fdy-logo"><span></span></div>
+			<div><h1>Scan &amp; Record</h1><p>Scan a heat, lot, work order, pattern, test bar or package</p></div>
+		</div>
+		<div class="fdy-nav">
+			<a href="/foundry">Home</a><a class="active" href="/foundry/scan">Scan</a>
+			<a href="/foundry/reports">Dashboard</a>
+		</div>
+	</div>
+
+	<div id="fdy-reader" style="display:none"></div>
+	<div class="fdy-scanbar">
+		<input id="code" value="{{ code|e }}" placeholder="Scan with a barcode gun or type the number…" autocomplete="off" autofocus>
+		<button class="fdy-btn accent" id="go">Open</button>
+		<button class="fdy-btn ghost" id="cam">📷</button>
+	</div>
+	<div id="out"></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+(function () {
+	document.body.classList.add("fdy");
+	const CSRF = "{{ csrf }}";
+	const $ = (s) => document.querySelector(s);
+	const esc = (v) => (v === null || v === undefined ? "–" : String(v)).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+	let defects = [], employee = null, scanner = null;
+
+	async function api(method, args, post) {
+		const opts = {headers: {"Accept": "application/json"}};
+		let url = "/api/method/" + method;
+		if (post) {
+			opts.method = "POST";
+			opts.headers["Content-Type"] = "application/json";
+			opts.headers["X-Frappe-CSRF-Token"] = CSRF;
+			opts.body = JSON.stringify(args || {});
+		} else if (args) {
+			url += "?" + new URLSearchParams(args).toString();
+		}
+		const r = await fetch(url, opts);
+		const j = await r.json();
+		if (!r.ok) {
+			let msg = "Error";
+			try { msg = JSON.parse(JSON.parse(j._server_messages)[0]).message; } catch (e) { msg = j.exception || msg; }
+			throw new Error(msg.replace(/<[^>]+>/g, " "));
+		}
+		return j.message;
+	}
+
+	function pill(status) {
+		const s = (status || "").toLowerCase();
+		const cls = /approved|passed|completed|ok|active/.test(s) ? "ok" : /blocked|rejected|failed/.test(s) ? "bad" : "warn";
+		return `<span class="fdy-pill ${cls}">${esc(status)}</span>`;
+	}
+
+	function table(rows) {
+		if (!rows || !rows.length) return "";
+		const keys = Object.keys(rows[0]);
+		return `<table class="fdy-table"><tr>${keys.map(k => `<th>${esc(k)}</th>`).join("")}</tr>${
+			rows.map(r => `<tr>${keys.map(k => `<td>${esc(r[k])}</td>`).join("")}</tr>`).join("")}</table>`;
+	}
+
+	function render(c) {
+		const facts = (c.facts || []).map(f => `<div><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join("");
+		const actions = (c.actions || []).map(a => `<a class="fdy-btn accent" href="${a.route}">${esc(a.label)}</a>`).join(" ");
+		const deskRoute = "/app/" + c.doctype.toLowerCase().replace(/ /g, "-") + "/" + encodeURIComponent(c.name);
+		let html = `<div class="fdy-card">
+			<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+				<h2>${esc(c.title)}</h2>${pill(c.status)}
+			</div>
+			<div class="fdy-facts">${facts}</div>
+			${table(c.rows)}
+			<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">${actions}
+				<a class="fdy-btn ghost" href="${deskRoute}">Open full record</a></div>
+		</div>`;
+		if (c.can_record) html += recordForms(c);
+		$("#out").innerHTML = html;
+		if (c.can_record) bindForms(c);
+	}
+
+	function opts(list) { return list.map(o => `<option value="${esc(o.value ?? o)}">${esc(o.label ?? o)}</option>`).join(""); }
+
+	function recordForms(c) {
+		const ops = c.operations || [];
+		return `
+		<div class="fdy-card">
+			<h2>Record operation output</h2>
+			<p style="color:var(--fdy-muted);margin:0">Lot <b>${esc(c.batch)}</b> · work order, product, marking and heat are filled automatically.</p>
+			<div class="fdy-form">
+				<div><label>Operation</label><select id="op">${opts(ops)}</select></div>
+				<div><label>Input pcs</label><input id="in" type="number" inputmode="numeric" min="0"></div>
+				<div><label>OK pcs</label><input id="ok" type="number" inputmode="numeric" min="0"></div>
+				<div><label>Rejected</label><input id="rj" type="number" inputmode="numeric" min="0" value="0"></div>
+				<div><label>Rework</label><input id="rw" type="number" inputmode="numeric" min="0" value="0"></div>
+				<div><label>Defect (if rejected)</label><select id="df"><option value=""></option>${opts(defects)}</select></div>
+			</div>
+			<div style="margin-top:12px"><button class="fdy-btn accent" id="saveop">Save (supervisor submits)</button></div>
+			<div id="opmsg"></div>
+		</div>
+		<div class="fdy-card">
+			<h2>Visual inspection</h2>
+			<div class="fdy-form">
+				<div><label>Stage</label><select id="vs">${opts(["After Shakeout", "After Operation", "Final"])}</select></div>
+				<div><label>After operation</label><select id="vop"><option value=""></option>${opts(ops)}</select></div>
+				<div><label>Inspected</label><input id="vin" type="number" inputmode="numeric" min="0"></div>
+				<div><label>Pass</label><input id="vpa" type="number" inputmode="numeric" min="0"></div>
+				<div><label>Rework</label><input id="vrw" type="number" inputmode="numeric" min="0" value="0"></div>
+				<div><label>Reject</label><input id="vrj" type="number" inputmode="numeric" min="0" value="0"></div>
+				<div><label>Main defect</label><select id="vdf"><option value=""></option>${opts(defects)}</select></div>
+			</div>
+			<div style="margin-top:12px"><button class="fdy-btn" id="savevi">Save inspection (draft)</button></div>
+			<div id="vimsg"></div>
+		</div>`;
+	}
+
+	function msg(el, ok, text) { $(el).innerHTML = `<div class="fdy-msg ${ok ? "ok" : "bad"}">${text}</div>`; }
+
+	function bindForms(c) {
+		$("#in").addEventListener("input", () => { if (!$("#ok").value) $("#ok").placeholder = $("#in").value; });
+		$("#saveop").onclick = async () => {
+			const inQty = +$("#in").value || 0, rj = +$("#rj").value || 0, rw = +$("#rw").value || 0;
+			const ok = $("#ok").value === "" ? inQty - rj - rw : +$("#ok").value;
+			try {
+				const r = await api("edcon_foundry.api.portal.record_operation", {batch: c.batch, operation: $("#op").value,
+					input_qty: inQty, accepted_qty: ok, rejected_qty: rj, rework_qty: rw, reject_defect: $("#df").value,
+					employee: employee}, true);
+				msg("#opmsg", true, `Saved ${r.name}. <a href="/app/foundry-operation-entry/${r.name}">Open</a>`);
+			} catch (e) { msg("#opmsg", false, esc(e.message)); }
+		};
+		$("#savevi").onclick = async () => {
+			try {
+				const r = await api("edcon_foundry.api.portal.record_visual", {batch: c.batch, stage: $("#vs").value,
+					operation: $("#vop").value, inspected_qty: +$("#vin").value || 0, passed_qty: +$("#vpa").value || 0,
+					rework_qty: +$("#vrw").value || 0, rejected_qty: +$("#vrj").value || 0, defect: $("#vdf").value}, true);
+				msg("#vimsg", true, `Saved ${r.name}. <a href="/app/foundry-visual-inspection/${r.name}">Open to add photos & submit</a>`);
+			} catch (e) { msg("#vimsg", false, esc(e.message)); }
+		};
+	}
+
+	async function open(code) {
+		if (!code) return;
+		$("#out").innerHTML = `<div class="fdy-card">Loading…</div>`;
+		try { render(await api("edcon_foundry.api.portal.scan", {code})); }
+		catch (e) { $("#out").innerHTML = `<div class="fdy-msg bad">${esc(e.message)}</div>`; }
+	}
+
+	function startCamera() {
+		if (!window.Html5Qrcode) { alert("Camera library could not load. Type the number instead."); return; }
+		$("#fdy-reader").style.display = "block";
+		scanner = new Html5Qrcode("fdy-reader");
+		scanner.start({facingMode: "environment"}, {fps: 10, qrbox: 240}, (text) => {
+			scanner.stop(); $("#fdy-reader").style.display = "none";
+			$("#code").value = text; open(text);
+		}).catch(err => { alert("Camera: " + err); $("#fdy-reader").style.display = "none"; });
+	}
+
+	$("#go").onclick = () => open($("#code").value);
+	$("#code").addEventListener("keydown", e => { if (e.key === "Enter") open($("#code").value); });
+	$("#cam").onclick = startCamera;
+	api("edcon_foundry.api.portal.defects").then(d => defects = d.map(x => ({value: x.name, label: x.defect_name}))).catch(() => {});
+	api("edcon_foundry.api.portal.my_employee").then(e => employee = e).catch(() => {});
+	{% if camera %}startCamera();{% endif %}
+	{% if code %}setTimeout(() => open($("#code").value), 300);{% endif %}
+})();
+</script>
+{% endblock %}

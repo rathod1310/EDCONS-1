@@ -1,0 +1,409 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "setup_note",
+  "sb_warehouses_1",
+  "wh_rm_qc_hold",
+  "wh_rm_store",
+  "wh_rm_rejected",
+  "wh_melting",
+  "cb_2",
+  "wh_casting_wip",
+  "wh_finished_goods",
+  "wh_rejected_castings",
+  "cb_3",
+  "wh_scrap_yard",
+  "wh_sand_store",
+  "wh_reclaimed_sand",
+  "sb_system_items_4",
+  "molten_item_group",
+  "item_runner_riser_scrap",
+  "item_rejected_casting_scrap",
+  "cb_5",
+  "item_furnace_residual",
+  "item_iron_particles",
+  "item_used_sand",
+  "item_reclaimed_sand",
+  "sb_valuation_accounts_6",
+  "scrap_valuation_rate",
+  "overhead_rate_per_kg",
+  "testing_cost_per_heat",
+  "cb_7",
+  "melting_cost_account",
+  "metal_loss_account",
+  "rejection_loss_account",
+  "consumption_account",
+  "cost_center",
+  "sb_quality_rules_8",
+  "auto_place_rm_on_hold",
+  "mandatory_mould_inspection",
+  "block_pour_temp_out_of_range",
+  "cb_9",
+  "test_bars_per_heat",
+  "metal_balance_tolerance_pct",
+  "casting_weight_tolerance_pct",
+  "sb_default_mould_inspection_checklist_10",
+  "mould_checklist",
+  "sb_labour_payroll_11",
+  "labour_payment_basis",
+  "labour_salary_component",
+  "cb_12",
+  "contractor_service_item",
+  "contractor_expense_account",
+  "sb_overrides_13",
+  "override_role"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "setup_note",
+   "fieldtype": "HTML",
+   "label": "Setup Note",
+   "options": "<p class='text-muted'>Run <b>Setup Foundry Defaults</b> (button above) once to create warehouses, scrap / sand items and roles for this company.</p>"
+  },
+  {
+   "fieldname": "sb_warehouses_1",
+   "fieldtype": "Section Break",
+   "label": "Warehouses"
+  },
+  {
+   "fieldname": "wh_rm_qc_hold",
+   "fieldtype": "Link",
+   "label": "RM QC Hold Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "wh_rm_store",
+   "fieldtype": "Link",
+   "label": "Approved RM Store",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "wh_rm_rejected",
+   "fieldtype": "Link",
+   "label": "RM Rejected / Supplier Return",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "wh_melting",
+   "fieldtype": "Link",
+   "label": "Melting Shop (Molten Metal)",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wh_casting_wip",
+   "fieldtype": "Link",
+   "label": "Casting WIP (Fettling Shop)",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "wh_finished_goods",
+   "fieldtype": "Link",
+   "label": "Finished Goods (QC Approved)",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "wh_rejected_castings",
+   "fieldtype": "Link",
+   "label": "Rejected Castings",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wh_scrap_yard",
+   "fieldtype": "Link",
+   "label": "Scrap Yard (awaiting reuse approval)",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "wh_sand_store",
+   "fieldtype": "Link",
+   "label": "Moulding Sand Store",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "wh_reclaimed_sand",
+   "fieldtype": "Link",
+   "label": "Reclaimed Sand (QC Hold)",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "sb_system_items_4",
+   "fieldtype": "Section Break",
+   "label": "System Items"
+  },
+  {
+   "fieldname": "molten_item_group",
+   "fieldtype": "Link",
+   "label": "Molten Metal Item Group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "item_runner_riser_scrap",
+   "fieldtype": "Link",
+   "label": "Runner & Riser Scrap Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "item_rejected_casting_scrap",
+   "fieldtype": "Link",
+   "label": "Rejected Casting Scrap Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_furnace_residual",
+   "fieldtype": "Link",
+   "label": "Furnace Residual / Pig Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "item_iron_particles",
+   "fieldtype": "Link",
+   "label": "Iron Particles Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "item_used_sand",
+   "fieldtype": "Link",
+   "label": "Moulding Sand Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "item_reclaimed_sand",
+   "fieldtype": "Link",
+   "label": "Reclaimed Sand Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "sb_valuation_accounts_6",
+   "fieldtype": "Section Break",
+   "label": "Valuation & Accounts"
+  },
+  {
+   "default": "25",
+   "fieldname": "scrap_valuation_rate",
+   "fieldtype": "Currency",
+   "label": "Internal Scrap Valuation Rate (per kg)"
+  },
+  {
+   "fieldname": "overhead_rate_per_kg",
+   "fieldtype": "Currency",
+   "label": "Production Overhead per kg Poured"
+  },
+  {
+   "fieldname": "testing_cost_per_heat",
+   "fieldtype": "Currency",
+   "label": "Quality Testing Cost per Heat"
+  },
+  {
+   "fieldname": "cb_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "melting_cost_account",
+   "fieldtype": "Link",
+   "label": "Melting Power/Fuel Account (Expenses Included in Valuation)",
+   "options": "Account"
+  },
+  {
+   "fieldname": "metal_loss_account",
+   "fieldtype": "Link",
+   "label": "Metal Loss / Write-off Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "rejection_loss_account",
+   "fieldtype": "Link",
+   "label": "Rejection Loss Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "consumption_account",
+   "fieldtype": "Link",
+   "label": "Consumables Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "sb_quality_rules_8",
+   "fieldtype": "Section Break",
+   "label": "Quality Rules"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_place_rm_on_hold",
+   "fieldtype": "Check",
+   "label": "Auto-place inward RM in QC Hold Warehouse"
+  },
+  {
+   "default": "1",
+   "fieldname": "mandatory_mould_inspection",
+   "fieldtype": "Check",
+   "label": "Mould Inspection mandatory before pouring"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_pour_temp_out_of_range",
+   "fieldtype": "Check",
+   "label": "Block pouring when temperature is out of grade range"
+  },
+  {
+   "fieldname": "cb_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2",
+   "fieldname": "test_bars_per_heat",
+   "fieldtype": "Int",
+   "label": "Test Bars auto-created per Heat"
+  },
+  {
+   "default": "1",
+   "fieldname": "metal_balance_tolerance_pct",
+   "fieldtype": "Float",
+   "label": "Metal Balance Tolerance %"
+  },
+  {
+   "default": "3",
+   "fieldname": "casting_weight_tolerance_pct",
+   "fieldtype": "Float",
+   "label": "Shakeout Weight Tolerance %"
+  },
+  {
+   "fieldname": "sb_default_mould_inspection_checklist_10",
+   "fieldtype": "Section Break",
+   "label": "Default Mould Inspection Checklist"
+  },
+  {
+   "fieldname": "mould_checklist",
+   "fieldtype": "Table",
+   "label": "Mould Checklist",
+   "options": "Foundry Checklist Item"
+  },
+  {
+   "fieldname": "sb_labour_payroll_11",
+   "fieldtype": "Section Break",
+   "label": "Labour & Payroll"
+  },
+  {
+   "default": "Accepted Qty",
+   "fieldname": "labour_payment_basis",
+   "fieldtype": "Select",
+   "label": "Pay Piece Rate On",
+   "options": "Accepted Qty\nCompleted Qty"
+  },
+  {
+   "default": "Piece Rate Earnings",
+   "fieldname": "labour_salary_component",
+   "fieldtype": "Data",
+   "label": "Salary Component for Piece Rate (HRMS)"
+  },
+  {
+   "fieldname": "cb_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contractor_service_item",
+   "fieldtype": "Link",
+   "label": "Contractor Service Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "contractor_expense_account",
+   "fieldtype": "Link",
+   "label": "Contractor Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "sb_overrides_13",
+   "fieldtype": "Section Break",
+   "label": "Overrides"
+  },
+  {
+   "fieldname": "override_role",
+   "fieldtype": "Link",
+   "label": "Role allowed to Override QC Blocks",
+   "options": "Role"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Production Planner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Store Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Accounts Manager",
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

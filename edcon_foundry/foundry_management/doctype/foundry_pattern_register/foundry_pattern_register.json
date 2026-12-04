@@ -1,0 +1,325 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:pattern_id",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "pattern_id",
+  "pattern_name",
+  "customer",
+  "item_code",
+  "marking",
+  "cb_33",
+  "ownership",
+  "pattern_type",
+  "cavities",
+  "status",
+  "condition",
+  "sb_drawing_development_34",
+  "drawing_reference",
+  "drawing_revision",
+  "received_date",
+  "cb_35",
+  "development_date",
+  "development_cost",
+  "pattern_weight",
+  "location",
+  "sb_life_usage_36",
+  "max_life_moulds",
+  "usage_count",
+  "last_used_date",
+  "cb_37",
+  "maintenance_cost",
+  "image",
+  "sb_maintenance_history_38",
+  "maintenance",
+  "sb_usage_log_39",
+  "usage"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "pattern_id",
+   "fieldtype": "Data",
+   "label": "Pattern ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "pattern_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Pattern Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Product",
+   "options": "Item"
+  },
+  {
+   "fieldname": "marking",
+   "fieldtype": "Select",
+   "label": "Marking",
+   "options": "\nA\nB\nC"
+  },
+  {
+   "fieldname": "cb_33",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Company",
+   "fieldname": "ownership",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Ownership",
+   "options": "Company\nCustomer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pattern_type",
+   "fieldtype": "Select",
+   "label": "Pattern Type",
+   "options": "Wooden\nMetal\nResin\nPolystyrene\nMatch Plate\nOther"
+  },
+  {
+   "default": "1",
+   "fieldname": "cavities",
+   "fieldtype": "Int",
+   "label": "Castings per Mould"
+  },
+  {
+   "bold": 1,
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\nUnder Repair\nBlocked\nRetired"
+  },
+  {
+   "default": "Good",
+   "fieldname": "condition",
+   "fieldtype": "Select",
+   "label": "Condition",
+   "options": "Good\nFair\nNeeds Repair\nDamaged"
+  },
+  {
+   "fieldname": "sb_drawing_development_34",
+   "fieldtype": "Section Break",
+   "label": "Drawing & Development"
+  },
+  {
+   "fieldname": "drawing_reference",
+   "fieldtype": "Data",
+   "label": "Drawing Reference"
+  },
+  {
+   "fieldname": "drawing_revision",
+   "fieldtype": "Data",
+   "label": "Drawing Revision"
+  },
+  {
+   "depends_on": "eval:doc.ownership=='Customer'",
+   "fieldname": "received_date",
+   "fieldtype": "Date",
+   "label": "Pattern Received Date"
+  },
+  {
+   "fieldname": "cb_35",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "development_date",
+   "fieldtype": "Date",
+   "label": "Development Date"
+  },
+  {
+   "fieldname": "development_cost",
+   "fieldtype": "Currency",
+   "label": "Development Cost"
+  },
+  {
+   "fieldname": "pattern_weight",
+   "fieldtype": "Float",
+   "label": "Pattern Weight (kg)"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Storage Location"
+  },
+  {
+   "fieldname": "sb_life_usage_36",
+   "fieldtype": "Section Break",
+   "label": "Life & Usage"
+  },
+  {
+   "fieldname": "max_life_moulds",
+   "fieldtype": "Int",
+   "label": "Rated Life (moulds, 0 = no limit)"
+  },
+  {
+   "fieldname": "usage_count",
+   "fieldtype": "Int",
+   "label": "Moulds Made (usage count)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_used_date",
+   "fieldtype": "Date",
+   "label": "Last Used",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_37",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "maintenance_cost",
+   "fieldtype": "Currency",
+   "label": "Total Maintenance Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Photograph"
+  },
+  {
+   "fieldname": "sb_maintenance_history_38",
+   "fieldtype": "Section Break",
+   "label": "Maintenance History"
+  },
+  {
+   "fieldname": "maintenance",
+   "fieldtype": "Table",
+   "label": "Maintenance",
+   "options": "Foundry Pattern Maintenance"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_usage_log_39",
+   "fieldtype": "Section Break",
+   "label": "Usage Log"
+  },
+  {
+   "fieldname": "usage",
+   "fieldtype": "Table",
+   "label": "Usage",
+   "options": "Foundry Pattern Usage",
+   "read_only": 1
+  }
+ ],
+ "image_field": "image",
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Pattern Register",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pattern Department",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Planner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Melting Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Executive",
+   "share": 1
+  }
+ ],
+ "search_fields": "pattern_name,item_code,customer",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "pattern_name",
+ "track_changes": 1
+}

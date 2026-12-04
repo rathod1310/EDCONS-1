@@ -1,0 +1,690 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "FWO-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "sales_order",
+  "sales_order_item",
+  "customer",
+  "production_plan",
+  "cb_55",
+  "status",
+  "priority",
+  "planned_start_date",
+  "target_date",
+  "sb_product_56",
+  "item_code",
+  "item_name",
+  "marking",
+  "qty",
+  "cb_57",
+  "product_spec",
+  "metal_grade",
+  "production_method",
+  "casting_weight",
+  "pour_weight_per_pc",
+  "sb_pattern_58",
+  "pattern",
+  "pattern_status",
+  "cb_59",
+  "additional_patterns",
+  "sb_requirements_60",
+  "req_heat_treatment",
+  "req_qtm",
+  "req_load_test",
+  "cb_61",
+  "req_painting",
+  "req_dimensional",
+  "visual_after_shakeout",
+  "sb_operations_62",
+  "operations",
+  "sb_progress_63",
+  "moulds_poured",
+  "poured_weight",
+  "cast_good_qty",
+  "cast_rejected_qty",
+  "cb_64",
+  "shakeout_qc_passed_qty",
+  "process_rejected_qty",
+  "final_approved_qty",
+  "final_rejected_qty",
+  "cb_65",
+  "packed_qty",
+  "delivered_qty",
+  "pending_qty",
+  "sb_costing_66",
+  "selling_rate",
+  "estimated_cost_per_pc",
+  "metal_cost",
+  "scrap_credit",
+  "consumable_cost",
+  "cb_67",
+  "labour_cost",
+  "overhead_cost",
+  "rejection_cost",
+  "total_actual_cost",
+  "cb_68",
+  "actual_cost_per_pc",
+  "margin_per_pc",
+  "margin_pct",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order"
+  },
+  {
+   "fieldname": "sales_order_item",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "SO Item Row",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "sales_order.customer",
+   "fetch_if_empty": 1,
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "production_plan",
+   "fieldtype": "Link",
+   "label": "Production Plan",
+   "options": "Foundry Production Plan",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_55",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nNot Started\nIn Progress\nCompleted\nStopped\nCancelled",
+   "read_only": 1
+  },
+  {
+   "default": "Normal",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Normal\nHigh\nUrgent"
+  },
+  {
+   "fieldname": "planned_start_date",
+   "fieldtype": "Date",
+   "label": "Planned Start"
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "Target Completion"
+  },
+  {
+   "fieldname": "sb_product_56",
+   "fieldtype": "Section Break",
+   "label": "Product"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Product",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "marking",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Marking",
+   "options": "\nA\nB\nC"
+  },
+  {
+   "bold": 1,
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty to Produce",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_57",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "product_spec",
+   "fieldtype": "Link",
+   "label": "Product Specification",
+   "options": "Foundry Product Specification"
+  },
+  {
+   "fieldname": "metal_grade",
+   "fieldtype": "Link",
+   "label": "Metal Grade",
+   "options": "Foundry Metal Grade",
+   "reqd": 1
+  },
+  {
+   "default": "Machine",
+   "fieldname": "production_method",
+   "fieldtype": "Select",
+   "label": "Production Method",
+   "options": "Machine\nManual",
+   "reqd": 1
+  },
+  {
+   "fieldname": "casting_weight",
+   "fieldtype": "Float",
+   "label": "Casting Wt / Pc (kg)"
+  },
+  {
+   "fieldname": "pour_weight_per_pc",
+   "fieldtype": "Float",
+   "label": "Pour Wt / Pc (kg)"
+  },
+  {
+   "fieldname": "sb_pattern_58",
+   "fieldtype": "Section Break",
+   "label": "Pattern"
+  },
+  {
+   "fieldname": "pattern",
+   "fieldtype": "Link",
+   "label": "Primary Pattern",
+   "options": "Foundry Pattern Register"
+  },
+  {
+   "fieldname": "pattern_status",
+   "fieldtype": "Data",
+   "label": "Pattern Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_59",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "additional_patterns",
+   "fieldtype": "Table",
+   "label": "Additional Patterns (Manual moulding)",
+   "options": "Foundry WO Pattern"
+  },
+  {
+   "fieldname": "sb_requirements_60",
+   "fieldtype": "Section Break",
+   "label": "Requirements"
+  },
+  {
+   "fieldname": "req_heat_treatment",
+   "fieldtype": "Check",
+   "label": "Heat Treatment"
+  },
+  {
+   "fieldname": "req_qtm",
+   "fieldtype": "Check",
+   "label": "QTM Test"
+  },
+  {
+   "fieldname": "req_load_test",
+   "fieldtype": "Check",
+   "label": "Load Test"
+  },
+  {
+   "fieldname": "cb_61",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "req_painting",
+   "fieldtype": "Check",
+   "label": "Painting"
+  },
+  {
+   "default": "1",
+   "fieldname": "req_dimensional",
+   "fieldtype": "Check",
+   "label": "Dimensional Check"
+  },
+  {
+   "default": "1",
+   "fieldname": "visual_after_shakeout",
+   "fieldtype": "Check",
+   "label": "Visual QC after Shakeout"
+  },
+  {
+   "fieldname": "sb_operations_62",
+   "fieldtype": "Section Break",
+   "label": "Operations"
+  },
+  {
+   "fieldname": "operations",
+   "fieldtype": "Table",
+   "label": "Operations",
+   "options": "Foundry WO Operation"
+  },
+  {
+   "fieldname": "sb_progress_63",
+   "fieldtype": "Section Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "moulds_poured",
+   "fieldtype": "Int",
+   "label": "Moulds Poured",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "poured_weight",
+   "fieldtype": "Float",
+   "label": "Metal Poured (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cast_good_qty",
+   "fieldtype": "Float",
+   "label": "Good Castings (Shakeout)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cast_rejected_qty",
+   "fieldtype": "Float",
+   "label": "Rejected at Shakeout",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_64",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "shakeout_qc_passed_qty",
+   "fieldtype": "Float",
+   "label": "Passed Shakeout Visual QC",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "process_rejected_qty",
+   "fieldtype": "Float",
+   "label": "Rejected in Process",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "final_approved_qty",
+   "fieldtype": "Float",
+   "label": "Final QC Approved",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "final_rejected_qty",
+   "fieldtype": "Float",
+   "label": "Final QC Rejected",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_65",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "packed_qty",
+   "fieldtype": "Float",
+   "label": "Packed",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivered_qty",
+   "fieldtype": "Float",
+   "label": "Delivered",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "pending_qty",
+   "fieldtype": "Float",
+   "label": "Balance to Produce",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_costing_66",
+   "fieldtype": "Section Break",
+   "label": "Costing"
+  },
+  {
+   "fieldname": "selling_rate",
+   "fieldtype": "Currency",
+   "label": "Selling Rate / Pc",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "estimated_cost_per_pc",
+   "fieldtype": "Currency",
+   "label": "Estimated Cost / Pc"
+  },
+  {
+   "fieldname": "metal_cost",
+   "fieldtype": "Currency",
+   "label": "Metal Cost (actual kg × heat rate)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "scrap_credit",
+   "fieldtype": "Currency",
+   "label": "Scrap Credit",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "consumable_cost",
+   "fieldtype": "Currency",
+   "label": "Consumables (paint etc.)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_67",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "labour_cost",
+   "fieldtype": "Currency",
+   "label": "Piece-rate Labour",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "overhead_cost",
+   "fieldtype": "Currency",
+   "label": "Overhead + Testing",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejection_cost",
+   "fieldtype": "Currency",
+   "label": "Rejection Cost (in metal cost)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_actual_cost",
+   "fieldtype": "Currency",
+   "label": "Total Actual Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_68",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "actual_cost_per_pc",
+   "fieldtype": "Currency",
+   "label": "Actual Cost / Good Pc",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "margin_per_pc",
+   "fieldtype": "Currency",
+   "label": "Margin / Pc",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "margin_pct",
+   "fieldtype": "Percent",
+   "label": "Margin %",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry Work Order",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Work Order",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Planner",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Executive",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Melting Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Furnace Supervisor",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pouring Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Grinding Supervisor",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Visual QC Inspector",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Packing Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Dispatch Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Labour Supervisor",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Load Testing Inspector",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pattern Department",
+   "share": 1
+  }
+ ],
+ "search_fields": "item_code,customer,sales_order,marking",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "item_code",
+ "track_changes": 1
+}

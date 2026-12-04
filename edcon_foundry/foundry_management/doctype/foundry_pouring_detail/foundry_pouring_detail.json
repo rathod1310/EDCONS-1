@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "work_order",
+  "item_code",
+  "marking",
+  "pattern",
+  "mould_numbers",
+  "moulds_poured",
+  "pour_weight",
+  "pour_temperature",
+  "pour_time",
+  "defects",
+  "mould_inspection"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Work Order",
+   "options": "Foundry Work Order",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fetch_from": "work_order.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Product",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fetch_from": "work_order.marking",
+   "fieldname": "marking",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Marking",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.pattern",
+   "fetch_if_empty": 1,
+   "fieldname": "pattern",
+   "fieldtype": "Link",
+   "label": "Pattern",
+   "options": "Foundry Pattern Register"
+  },
+  {
+   "fieldname": "mould_numbers",
+   "fieldtype": "Data",
+   "label": "Mould Nos."
+  },
+  {
+   "columns": 1,
+   "fieldname": "moulds_poured",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Moulds Poured",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "pour_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Pour Weight (kg)",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "pour_temperature",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Pour Temp (°C)"
+  },
+  {
+   "fieldname": "pour_time",
+   "fieldtype": "Time",
+   "label": "Pour Time"
+  },
+  {
+   "fieldname": "defects",
+   "fieldtype": "Data",
+   "label": "Pouring Defects / Abnormality"
+  },
+  {
+   "fieldname": "mould_inspection",
+   "fieldtype": "Link",
+   "label": "Mould Inspection",
+   "options": "Foundry Mould Inspection",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Pouring Detail",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

@@ -1,0 +1,64 @@
+{% extends "templates/web.html" %}
+
+{% block title %}EDCons Foundry{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/edcon_foundry/css/foundry_web.css">
+{% endblock %}
+
+{% block page_content %}
+<div class="fdy-wrap">
+	<div class="fdy-head">
+		<div class="fdy-brand">
+			<div class="fdy-logo"><span></span></div>
+			<div>
+				<h1>EDCons Foundry</h1>
+				<p>Welcome, {{ full_name }} · follow the numbered steps left to right</p>
+			</div>
+		</div>
+		<div class="fdy-nav">
+			<a class="active" href="/foundry">Home</a>
+			<a href="/foundry/scan">Scan</a>
+			<a href="/foundry/reports">Dashboard</a>
+			<a href="/app/foundry">Desk</a>
+		</div>
+	</div>
+
+	<form class="fdy-scanbar" action="/foundry/scan" method="get">
+		<input name="code" placeholder="Scan or type Heat No. / Lot / Work Order / Package…" autocomplete="off" autofocus>
+		<button class="fdy-btn accent" type="submit">Open</button>
+		<a class="fdy-btn ghost" href="/foundry/scan?camera=1">📷 Camera</a>
+	</form>
+
+	{% for title, tiles in sections %}
+	<div class="fdy-section-title">{{ title }}</div>
+	<div class="fdy-grid">
+		{% for label, sub, route, badge in tiles %}
+		<a class="fdy-tile" href="{{ route }}">
+			{% if badge %}<span class="fdy-badge zero" data-count="{{ badge }}">…</span>{% endif %}
+			<div class="t">{{ label }}</div>
+			<div class="s">{{ sub }}</div>
+		</a>
+		{% endfor %}
+	</div>
+	{% endfor %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	document.body.classList.add("fdy");
+	fetch("/api/method/edcon_foundry.api.portal.home_counts", {headers: {"Accept": "application/json"}})
+		.then(r => r.json())
+		.then(r => {
+			const c = r.message || {};
+			document.querySelectorAll("[data-count]").forEach(el => {
+				const n = c[el.dataset.count] || 0;
+				el.textContent = n;
+				el.classList.toggle("zero", !n);
+			});
+		});
+})();
+</script>
+{% endblock %}

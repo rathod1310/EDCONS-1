@@ -1,0 +1,2 @@
+pattern_id,pattern_name,item_code,customer,marking,ownership,pattern_type,cavities,location,condition,status,usage_count,max_life_moulds
+PAT-101,Solid top cover 600x600,CASTING-001,,A,Company,Metal,1,Rack A-1,Good,Active,120,5000

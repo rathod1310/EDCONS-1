@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:furnace_name",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "furnace_name",
+  "furnace_type",
+  "capacity_kg",
+  "cb_40",
+  "power_rate_per_kwh",
+  "fuel_rate_per_kg",
+  "operating_cost_per_hour",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "furnace_name",
+   "fieldtype": "Data",
+   "label": "Furnace",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "furnace_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Induction\nCupola\nArc\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "capacity_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Capacity per Heat (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_40",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "power_rate_per_kwh",
+   "fieldtype": "Currency",
+   "label": "Power Rate per kWh"
+  },
+  {
+   "fieldname": "fuel_rate_per_kg",
+   "fieldtype": "Currency",
+   "label": "Coke / Fuel Rate per kg"
+  },
+  {
+   "fieldname": "operating_cost_per_hour",
+   "fieldtype": "Currency",
+   "label": "Other Operating Cost per Hour"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\nUnder Maintenance\nInactive"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Furnace Register",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Furnace Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Melting Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Planner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

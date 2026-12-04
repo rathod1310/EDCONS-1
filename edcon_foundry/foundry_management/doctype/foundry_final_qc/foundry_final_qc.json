@@ -1,0 +1,326 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "FQC-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "work_order",
+  "item_code",
+  "marking",
+  "customer",
+  "sales_order",
+  "company",
+  "cb_141",
+  "batch_no",
+  "heat",
+  "posting_date",
+  "inspector",
+  "available_qty",
+  "sb_mandatory_checklist_auto_built_from_product_customer_spec_142",
+  "refresh_checklist",
+  "checklist",
+  "sb_manual_verification_143",
+  "dimensional_result",
+  "marking_verified",
+  "quantity_verified",
+  "cb_144",
+  "packing_ready",
+  "dimension_report",
+  "sb_decision_145",
+  "qty_offered",
+  "approved_qty",
+  "rejected_qty",
+  "cb_146",
+  "decision",
+  "remarks",
+  "stock_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Work Order",
+   "options": "Foundry Work Order",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "work_order.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.marking",
+   "fieldname": "marking",
+   "fieldtype": "Data",
+   "label": "Marking",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.sales_order",
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_141",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Casting Batch",
+   "options": "Batch",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "batch_no.fdy_heat",
+   "fieldname": "heat",
+   "fieldtype": "Data",
+   "label": "Heat No.",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "default": "__user",
+   "fieldname": "inspector",
+   "fieldtype": "Link",
+   "label": "Inspector",
+   "options": "User"
+  },
+  {
+   "fieldname": "available_qty",
+   "fieldtype": "Float",
+   "label": "Ready for Final QC",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_mandatory_checklist_auto_built_from_product_customer_spec_142",
+   "fieldtype": "Section Break",
+   "label": "Mandatory Checklist (auto-built from product & customer spec)"
+  },
+  {
+   "fieldname": "refresh_checklist",
+   "fieldtype": "Button",
+   "label": "Refresh Checklist"
+  },
+  {
+   "fieldname": "checklist",
+   "fieldtype": "Table",
+   "label": "Checklist",
+   "options": "Foundry Final QC Check"
+  },
+  {
+   "fieldname": "sb_manual_verification_143",
+   "fieldtype": "Section Break",
+   "label": "Manual Verification"
+  },
+  {
+   "fieldname": "dimensional_result",
+   "fieldtype": "Select",
+   "label": "Dimensional Inspection",
+   "options": "\nOK\nNot OK\nN/A"
+  },
+  {
+   "fieldname": "marking_verified",
+   "fieldtype": "Check",
+   "label": "Customer Marking A/B/C Verified"
+  },
+  {
+   "fieldname": "quantity_verified",
+   "fieldtype": "Check",
+   "label": "Quantity Physically Verified"
+  },
+  {
+   "fieldname": "cb_144",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "packing_ready",
+   "fieldtype": "Check",
+   "label": "Ready for Packing"
+  },
+  {
+   "fieldname": "dimension_report",
+   "fieldtype": "Attach",
+   "label": "Dimension Report"
+  },
+  {
+   "fieldname": "sb_decision_145",
+   "fieldtype": "Section Break",
+   "label": "Decision"
+  },
+  {
+   "fieldname": "qty_offered",
+   "fieldtype": "Float",
+   "label": "Qty Offered",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "approved_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Approved → Finished Goods"
+  },
+  {
+   "fieldname": "rejected_qty",
+   "fieldtype": "Float",
+   "label": "Rejected"
+  },
+  {
+   "fieldname": "cb_146",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decision",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Decision",
+   "no_copy": 1,
+   "options": "\nApproved\nPartially Approved\nRejected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Release Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry Final QC",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Final QC",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Visual QC Inspector",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Packing Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Dispatch Manager",
+   "share": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "work_order",
+ "track_changes": 1
+}

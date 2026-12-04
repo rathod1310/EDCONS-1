@@ -1,0 +1,190 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "heat",
+  "metal_grade",
+  "identification",
+  "sample_type",
+  "quantity",
+  "cb_129",
+  "collection_datetime",
+  "collected_by",
+  "preparation_status",
+  "location",
+  "test_status",
+  "latest_test"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "heat",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Heat No.",
+   "options": "Foundry Heat Register",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "heat.metal_grade",
+   "fieldname": "metal_grade",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Metal Grade",
+   "options": "Foundry Metal Grade",
+   "read_only": 1
+  },
+  {
+   "fieldname": "identification",
+   "fieldtype": "Data",
+   "label": "Test Bar Marking"
+  },
+  {
+   "default": "Separately Cast",
+   "fieldname": "sample_type",
+   "fieldtype": "Select",
+   "label": "Sample Type",
+   "options": "Separately Cast\nAttached\nKeel Block\nY-Block\nOther"
+  },
+  {
+   "default": "1",
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "label": "Bars"
+  },
+  {
+   "fieldname": "cb_129",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "collection_datetime",
+   "fieldtype": "Datetime",
+   "label": "Collected On"
+  },
+  {
+   "fieldname": "collected_by",
+   "fieldtype": "Link",
+   "label": "Collected By",
+   "options": "Employee"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "preparation_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Preparation",
+   "options": "Pending\nMachined\nReady for Test"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Sample Location"
+  },
+  {
+   "bold": 1,
+   "default": "Pending",
+   "fieldname": "test_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Test Status",
+   "no_copy": 1,
+   "options": "Pending\nPassed\nFailed\nRetest",
+   "read_only": 1
+  },
+  {
+   "fieldname": "latest_test",
+   "fieldtype": "Link",
+   "label": "Latest Test",
+   "no_copy": 1,
+   "options": "Foundry QTM Test Result",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Test Bar Register",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "QTM Testing Operator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Heat QC Inspector",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Melting Operator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "heat",
+ "track_changes": 1
+}

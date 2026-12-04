@@ -1,0 +1,76 @@
+/* EDCons Foundry – shop-floor & management web pages */
+:root {
+	--fdy-bg: #f4f2ee;
+	--fdy-card: #ffffff;
+	--fdy-ink: #1d1b18;
+	--fdy-muted: #6b665e;
+	--fdy-line: #e3ded5;
+	--fdy-accent: #c2410c;      /* molten orange */
+	--fdy-accent-soft: #fff1e8;
+	--fdy-steel: #334155;
+	--fdy-ok: #15803d;
+	--fdy-warn: #b45309;
+	--fdy-bad: #b91c1c;
+	--fdy-radius: 14px;
+}
+body.fdy { background: var(--fdy-bg); }
+.fdy-wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 60px; color: var(--fdy-ink);
+	font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.fdy-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.fdy-brand { display: flex; align-items: center; gap: 12px; }
+.fdy-logo { width: 42px; height: 42px; border-radius: 11px; background: var(--fdy-ink); display: grid; place-items: center; }
+.fdy-logo span { width: 16px; height: 16px; border-radius: 50%; background: var(--fdy-accent); box-shadow: 0 0 14px 3px rgba(194,65,12,.55); }
+.fdy-brand h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+.fdy-brand p { margin: 0; color: var(--fdy-muted); font-size: 13px; }
+.fdy-nav a { margin-left: 6px; padding: 8px 12px; border-radius: 10px; color: var(--fdy-steel); font-weight: 600; font-size: 14px; text-decoration: none; }
+.fdy-nav a.active, .fdy-nav a:hover { background: var(--fdy-card); color: var(--fdy-ink); }
+
+.fdy-scanbar { display: flex; gap: 8px; background: var(--fdy-card); border: 1px solid var(--fdy-line); border-radius: var(--fdy-radius);
+	padding: 10px; margin-bottom: 22px; }
+.fdy-scanbar input { flex: 1; border: 0; font-size: 18px; padding: 10px 12px; outline: none; background: transparent; min-width: 0; }
+.fdy-btn { border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 700; font-size: 15px; cursor: pointer;
+	background: var(--fdy-ink); color: #fff; white-space: nowrap; }
+.fdy-btn.accent { background: var(--fdy-accent); }
+.fdy-btn.ghost { background: var(--fdy-accent-soft); color: var(--fdy-accent); }
+.fdy-btn:disabled { opacity: .5; }
+
+.fdy-section-title { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--fdy-muted); font-weight: 700; margin: 22px 2px 10px; }
+.fdy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.fdy-tile { position: relative; display: block; background: var(--fdy-card); border: 1px solid var(--fdy-line); border-radius: var(--fdy-radius);
+	padding: 16px 14px 14px; text-decoration: none !important; color: var(--fdy-ink) !important; min-height: 96px; transition: transform .08s, box-shadow .08s; }
+.fdy-tile:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+.fdy-tile .t { font-weight: 700; font-size: 15px; line-height: 1.25; }
+.fdy-tile .s { color: var(--fdy-muted); font-size: 12.5px; margin-top: 4px; line-height: 1.35; }
+.fdy-tile .step { font-size: 11px; font-weight: 800; color: var(--fdy-accent); letter-spacing: .05em; }
+.fdy-badge { position: absolute; top: 10px; right: 10px; min-width: 26px; height: 26px; border-radius: 13px; padding: 0 8px;
+	background: var(--fdy-accent); color: #fff; font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+.fdy-badge.zero { background: var(--fdy-line); color: var(--fdy-muted); }
+
+.fdy-card { background: var(--fdy-card); border: 1px solid var(--fdy-line); border-radius: var(--fdy-radius); padding: 18px; margin-bottom: 14px; }
+.fdy-card h2 { font-size: 18px; margin: 0 0 4px; }
+.fdy-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--fdy-line); color: var(--fdy-steel); }
+.fdy-pill.ok { background: #dcfce7; color: var(--fdy-ok); } .fdy-pill.bad { background: #fee2e2; color: var(--fdy-bad); }
+.fdy-pill.warn { background: #fef3c7; color: var(--fdy-warn); }
+.fdy-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px 16px; margin-top: 14px; }
+.fdy-facts div small { display: block; color: var(--fdy-muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; }
+.fdy-facts div b { font-size: 15px; }
+.fdy-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+.fdy-table th { text-align: left; color: var(--fdy-muted); font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--fdy-line); padding: 6px 8px; }
+.fdy-table td { padding: 8px; border-bottom: 1px solid var(--fdy-line); }
+.fdy-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+.fdy-form label { font-size: 12px; color: var(--fdy-muted); font-weight: 600; display: block; margin-bottom: 4px; }
+.fdy-form input, .fdy-form select { width: 100%; font-size: 18px; padding: 10px; border: 1px solid var(--fdy-line); border-radius: 10px; background: #fff; }
+.fdy-msg { padding: 12px 14px; border-radius: 10px; margin-top: 12px; font-weight: 600; }
+.fdy-msg.ok { background: #dcfce7; color: var(--fdy-ok); } .fdy-msg.bad { background: #fee2e2; color: var(--fdy-bad); }
+#fdy-reader { max-width: 420px; margin: 0 auto 14px; border-radius: var(--fdy-radius); overflow: hidden; }
+
+.fdy-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.fdy-kpi { background: var(--fdy-card); border: 1px solid var(--fdy-line); border-radius: var(--fdy-radius); padding: 14px 16px; }
+.fdy-kpi small { color: var(--fdy-muted); font-size: 12px; font-weight: 600; }
+.fdy-kpi div { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.fdy-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; margin-top: 14px; }
+.fdy-charts .fdy-card { margin: 0; }
+.fdy-charts canvas { width: 100% !important; max-height: 280px; }
+.fdy-filter { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fdy-filter input { padding: 8px 10px; border: 1px solid var(--fdy-line); border-radius: 10px; }
+@media (max-width: 600px) { .fdy-nav { width: 100%; } .fdy-nav a { margin: 0 4px 0 0; } .fdy-kpi div { font-size: 22px; } }

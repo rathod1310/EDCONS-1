@@ -1,0 +1,241 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "SAND-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "posting_date",
+  "company",
+  "heat",
+  "work_order",
+  "responsible_employee",
+  "cb_155",
+  "used_sand_weight",
+  "magnetic_separation_done",
+  "moisture_pct",
+  "sand_test_result",
+  "sb_output_156",
+  "recovered_sand_weight",
+  "rejected_sand_weight",
+  "reusable_sand_weight",
+  "cb_157",
+  "iron_particles_weight",
+  "metal_scrap_weight",
+  "dust_waste_weight",
+  "cb_158",
+  "recovery_yield_pct",
+  "unaccounted_weight",
+  "stock_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "heat",
+   "fieldtype": "Link",
+   "label": "Heat No.",
+   "options": "Foundry Heat Register"
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "label": "Production Batch / WO",
+   "options": "Foundry Work Order"
+  },
+  {
+   "fieldname": "responsible_employee",
+   "fieldtype": "Link",
+   "label": "Responsible",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "cb_155",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "used_sand_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Used Sand Processed (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "magnetic_separation_done",
+   "fieldtype": "Check",
+   "label": "Magnetic Separation Done"
+  },
+  {
+   "fieldname": "moisture_pct",
+   "fieldtype": "Float",
+   "label": "Moisture %"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "sand_test_result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Sand Quality Test",
+   "options": "Pending\nApproved\nRejected",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_output_156",
+   "fieldtype": "Section Break",
+   "label": "Output"
+  },
+  {
+   "fieldname": "recovered_sand_weight",
+   "fieldtype": "Float",
+   "label": "Recovered Sand (kg)"
+  },
+  {
+   "fieldname": "rejected_sand_weight",
+   "fieldtype": "Float",
+   "label": "Rejected Sand (kg)"
+  },
+  {
+   "fieldname": "reusable_sand_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Reusable Sand (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_157",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "iron_particles_weight",
+   "fieldtype": "Float",
+   "label": "Iron Particles (kg)"
+  },
+  {
+   "fieldname": "metal_scrap_weight",
+   "fieldtype": "Float",
+   "label": "Metal Scrap Pieces (kg)"
+  },
+  {
+   "fieldname": "dust_waste_weight",
+   "fieldtype": "Float",
+   "label": "Dust / Other Waste (kg)"
+  },
+  {
+   "fieldname": "cb_158",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "recovery_yield_pct",
+   "fieldtype": "Percent",
+   "label": "Sand Recovery Yield %",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "unaccounted_weight",
+   "fieldtype": "Float",
+   "label": "Unaccounted (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry Sand Recovery Entry",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Sand Recovery Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Store Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

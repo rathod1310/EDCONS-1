@@ -1,0 +1,271 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "POUR-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "heat",
+  "metal_grade",
+  "company",
+  "cb_97",
+  "posting_date",
+  "pouring_start",
+  "pouring_end",
+  "pouring_operator",
+  "cb_98",
+  "available_metal",
+  "total_pour_weight",
+  "total_moulds",
+  "sb_pouring_details_99",
+  "fetch_rows",
+  "items",
+  "sb_pouring_qc_100",
+  "result",
+  "last_pour_of_heat",
+  "cb_101",
+  "abnormalities",
+  "stock_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "heat",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Heat No.",
+   "options": "Foundry Heat Register",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "heat.metal_grade",
+   "fieldname": "metal_grade",
+   "fieldtype": "Link",
+   "label": "Metal Grade",
+   "options": "Foundry Metal Grade",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "heat.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_97",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "pouring_start",
+   "fieldtype": "Datetime",
+   "label": "Pouring Start"
+  },
+  {
+   "fieldname": "pouring_end",
+   "fieldtype": "Datetime",
+   "label": "Pouring End"
+  },
+  {
+   "fieldname": "pouring_operator",
+   "fieldtype": "Link",
+   "label": "Pouring Operator",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "cb_98",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "available_metal",
+   "fieldtype": "Float",
+   "label": "Molten Metal Available (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_pour_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Total Poured (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_moulds",
+   "fieldtype": "Int",
+   "label": "Total Moulds",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_pouring_details_99",
+   "fieldtype": "Section Break",
+   "label": "Pouring Details"
+  },
+  {
+   "fieldname": "fetch_rows",
+   "fieldtype": "Button",
+   "label": "Fetch Allocated Work Orders"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Pouring",
+   "options": "Foundry Pouring Detail"
+  },
+  {
+   "fieldname": "sb_pouring_qc_100",
+   "fieldtype": "Section Break",
+   "label": "Pouring QC"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Pouring QC Result",
+   "options": "\nAccepted\nHold\nRejected",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_pour_of_heat",
+   "fieldtype": "Check",
+   "label": "This is the last pour of the heat"
+  },
+  {
+   "fieldname": "cb_101",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "abnormalities",
+   "fieldtype": "Small Text",
+   "label": "Abnormalities"
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry Pouring Entry",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Pouring Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pouring Operator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Heat QC Inspector",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Furnace Supervisor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "heat",
+ "track_changes": 1
+}

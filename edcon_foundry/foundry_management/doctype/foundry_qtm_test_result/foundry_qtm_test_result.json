@@ -1,0 +1,236 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "QTM-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "test_bar",
+  "heat",
+  "metal_grade",
+  "retest_of",
+  "cb_130",
+  "test_machine",
+  "calibration_due",
+  "test_date",
+  "operator",
+  "test_standard",
+  "sb_results_requirements_from_metal_grade_131",
+  "readings",
+  "sb_result_132",
+  "result",
+  "report",
+  "cb_133",
+  "remarks",
+  "ncr",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "test_bar",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Test Bar",
+   "options": "Foundry Test Bar Register",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "test_bar.heat",
+   "fieldname": "heat",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Heat No.",
+   "options": "Foundry Heat Register",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "test_bar.metal_grade",
+   "fieldname": "metal_grade",
+   "fieldtype": "Link",
+   "label": "Metal Grade",
+   "options": "Foundry Metal Grade",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retest_of",
+   "fieldtype": "Link",
+   "label": "Retest Of",
+   "options": "Foundry QTM Test Result"
+  },
+  {
+   "fieldname": "cb_130",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "test_machine",
+   "fieldtype": "Link",
+   "label": "Test Machine (UTM)",
+   "options": "Foundry Test Equipment",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "test_machine.calibration_due_date",
+   "fieldname": "calibration_due",
+   "fieldtype": "Date",
+   "label": "Calibration Due",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "test_date",
+   "fieldtype": "Date",
+   "label": "Test Date",
+   "reqd": 1
+  },
+  {
+   "default": "__user",
+   "fieldname": "operator",
+   "fieldtype": "Link",
+   "label": "Operator",
+   "options": "User"
+  },
+  {
+   "fieldname": "test_standard",
+   "fieldtype": "Data",
+   "label": "Test Standard"
+  },
+  {
+   "fieldname": "sb_results_requirements_from_metal_grade_131",
+   "fieldtype": "Section Break",
+   "label": "Results (requirements from Metal Grade)"
+  },
+  {
+   "fieldname": "readings",
+   "fieldtype": "Table",
+   "label": "Readings",
+   "options": "Foundry QC Reading"
+  },
+  {
+   "fieldname": "sb_result_132",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "bold": 1,
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Result",
+   "no_copy": 1,
+   "options": "\nPass\nFail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "report",
+   "fieldtype": "Attach",
+   "label": "Test Report"
+  },
+  {
+   "fieldname": "cb_133",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "ncr",
+   "fieldtype": "Link",
+   "label": "NCR",
+   "no_copy": 1,
+   "options": "Foundry Non Conformance Report",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry QTM Test Result",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry QTM Test Result",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "QTM Testing Operator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Heat QC Inspector",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "heat",
+ "track_changes": 1
+}

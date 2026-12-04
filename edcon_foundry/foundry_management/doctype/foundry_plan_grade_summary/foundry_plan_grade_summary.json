@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "metal_grade",
+  "total_metal_kg",
+  "required_charge_kg",
+  "approved_rm_kg",
+  "suggested_heats",
+  "rm_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "metal_grade",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Metal Grade",
+   "options": "Foundry Metal Grade",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_metal_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Liquid Metal Req. (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "required_charge_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Charge Req. (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_rm_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Approved RM in Store (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "suggested_heats",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Suggested Heats",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rm_status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "RM Status",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Plan Grade Summary",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

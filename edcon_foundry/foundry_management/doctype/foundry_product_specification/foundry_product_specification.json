@@ -1,0 +1,411 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "FPS-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "customer",
+  "marking",
+  "cb_20",
+  "metal_grade",
+  "product_category",
+  "drawing_no",
+  "drawing_revision",
+  "enabled",
+  "sb_weights_method_21",
+  "casting_weight",
+  "pour_weight",
+  "cb_22",
+  "default_method",
+  "default_pattern",
+  "estimated_cost_per_pc",
+  "sb_process_route_after_shakeout_23",
+  "visual_after_shakeout",
+  "route",
+  "sb_quality_requirements_24",
+  "req_heat_treatment",
+  "req_qtm",
+  "req_load_test",
+  "req_painting",
+  "req_dimensional",
+  "cb_25",
+  "special_requirements",
+  "customer_inspection",
+  "sb_load_test_specification_26",
+  "load_required_kn",
+  "load_hold_seconds",
+  "cb_27",
+  "max_deflection_mm",
+  "load_test_sample_size",
+  "sb_heat_treatment_specification_28",
+  "ht_type",
+  "ht_temperature",
+  "cb_29",
+  "ht_hold_minutes",
+  "ht_cooling_method",
+  "sb_painting_specification_30",
+  "paint_type",
+  "paint_colour",
+  "cb_31",
+  "coating_microns"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Product (Item)",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer (blank = all)",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "marking",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Marking (blank = all)",
+   "options": "\nA\nB\nC"
+  },
+  {
+   "fieldname": "cb_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "metal_grade",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Metal Grade",
+   "options": "Foundry Metal Grade",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_group",
+   "fetch_if_empty": 1,
+   "fieldname": "product_category",
+   "fieldtype": "Link",
+   "label": "Product Category",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "drawing_no",
+   "fieldtype": "Data",
+   "label": "Drawing No."
+  },
+  {
+   "fieldname": "drawing_revision",
+   "fieldtype": "Data",
+   "label": "Drawing Revision"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "sb_weights_method_21",
+   "fieldtype": "Section Break",
+   "label": "Weights & Method"
+  },
+  {
+   "fieldname": "casting_weight",
+   "fieldtype": "Float",
+   "label": "Finished Casting Weight (kg/pc)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pour_weight",
+   "fieldtype": "Float",
+   "label": "Pour Weight incl. Runner/Riser (kg/pc)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Machine",
+   "fieldname": "default_method",
+   "fieldtype": "Select",
+   "label": "Default Production Method",
+   "options": "Machine\nManual"
+  },
+  {
+   "fieldname": "default_pattern",
+   "fieldtype": "Link",
+   "label": "Default Pattern",
+   "options": "Foundry Pattern Register"
+  },
+  {
+   "fieldname": "estimated_cost_per_pc",
+   "fieldtype": "Currency",
+   "label": "Estimated Cost / Pc"
+  },
+  {
+   "fieldname": "sb_process_route_after_shakeout_23",
+   "fieldtype": "Section Break",
+   "label": "Process Route (after shakeout)"
+  },
+  {
+   "default": "1",
+   "fieldname": "visual_after_shakeout",
+   "fieldtype": "Check",
+   "label": "Visual Inspection mandatory after Shakeout"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Table",
+   "label": "Route",
+   "options": "Foundry Route Step"
+  },
+  {
+   "fieldname": "sb_quality_requirements_24",
+   "fieldtype": "Section Break",
+   "label": "Quality Requirements"
+  },
+  {
+   "fieldname": "req_heat_treatment",
+   "fieldtype": "Check",
+   "label": "Heat Treatment Required"
+  },
+  {
+   "fieldname": "req_qtm",
+   "fieldtype": "Check",
+   "label": "QTM / Mechanical Test Required"
+  },
+  {
+   "fieldname": "req_load_test",
+   "fieldtype": "Check",
+   "label": "Load Test Required"
+  },
+  {
+   "fieldname": "req_painting",
+   "fieldtype": "Check",
+   "label": "Painting Required"
+  },
+  {
+   "default": "1",
+   "fieldname": "req_dimensional",
+   "fieldtype": "Check",
+   "label": "Dimensional Check Required"
+  },
+  {
+   "fieldname": "cb_25",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "special_requirements",
+   "fieldtype": "Small Text",
+   "label": "Special Quality Requirements"
+  },
+  {
+   "fieldname": "customer_inspection",
+   "fieldtype": "Small Text",
+   "label": "Customer Inspection Requirements"
+  },
+  {
+   "depends_on": "req_load_test",
+   "fieldname": "sb_load_test_specification_26",
+   "fieldtype": "Section Break",
+   "label": "Load Test Specification"
+  },
+  {
+   "fieldname": "load_required_kn",
+   "fieldtype": "Float",
+   "label": "Test Load (kN)"
+  },
+  {
+   "default": "30",
+   "fieldname": "load_hold_seconds",
+   "fieldtype": "Int",
+   "label": "Hold Duration (sec)"
+  },
+  {
+   "fieldname": "cb_27",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_deflection_mm",
+   "fieldtype": "Float",
+   "label": "Max Permanent Set / Deflection (mm)"
+  },
+  {
+   "default": "1",
+   "fieldname": "load_test_sample_size",
+   "fieldtype": "Int",
+   "label": "Samples per Lot"
+  },
+  {
+   "depends_on": "req_heat_treatment",
+   "fieldname": "sb_heat_treatment_specification_28",
+   "fieldtype": "Section Break",
+   "label": "Heat Treatment Specification"
+  },
+  {
+   "fieldname": "ht_type",
+   "fieldtype": "Data",
+   "label": "Treatment Type (e.g. Annealing)"
+  },
+  {
+   "fieldname": "ht_temperature",
+   "fieldtype": "Float",
+   "label": "Temperature (°C)"
+  },
+  {
+   "fieldname": "cb_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ht_hold_minutes",
+   "fieldtype": "Int",
+   "label": "Holding Time (min)"
+  },
+  {
+   "fieldname": "ht_cooling_method",
+   "fieldtype": "Data",
+   "label": "Cooling Method"
+  },
+  {
+   "depends_on": "req_painting",
+   "fieldname": "sb_painting_specification_30",
+   "fieldtype": "Section Break",
+   "label": "Painting Specification"
+  },
+  {
+   "fieldname": "paint_type",
+   "fieldtype": "Data",
+   "label": "Paint Type (e.g. Black Bitumen)"
+  },
+  {
+   "fieldname": "paint_colour",
+   "fieldtype": "Data",
+   "label": "Colour"
+  },
+  {
+   "fieldname": "cb_31",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "coating_microns",
+   "fieldtype": "Float",
+   "label": "Coating Thickness (µm)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Product Specification",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Planner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pattern Department",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Executive",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1
+  }
+ ],
+ "search_fields": "item_code,customer,metal_grade",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "item_code",
+ "track_changes": 1
+}

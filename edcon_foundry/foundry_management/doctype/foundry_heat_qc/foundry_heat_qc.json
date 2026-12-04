@@ -1,0 +1,304 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "HQC-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "heat",
+  "metal_grade",
+  "attempt_no",
+  "cb_86",
+  "sample_id",
+  "sample_time",
+  "spectrometer",
+  "inspector",
+  "sb_corrective_additions_only_for_re_test_after_rejection_87",
+  "corrective_additions",
+  "correction_stock_entry",
+  "sb_chemical_composition_limits_from_metal_grade_88",
+  "readings",
+  "sb_temperature_slag_89",
+  "metal_temperature",
+  "temp_min",
+  "temp_max",
+  "cb_90",
+  "slag_condition",
+  "spectro_report",
+  "sb_decision_91",
+  "auto_result",
+  "qc_decision",
+  "cb_92",
+  "override_reason",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "heat",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Heat No.",
+   "options": "Foundry Heat Register",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "heat.metal_grade",
+   "fieldname": "metal_grade",
+   "fieldtype": "Link",
+   "label": "Metal Grade",
+   "options": "Foundry Metal Grade",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attempt_no",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Attempt No.",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_86",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sample_id",
+   "fieldtype": "Data",
+   "label": "Sample ID"
+  },
+  {
+   "default": "Now",
+   "fieldname": "sample_time",
+   "fieldtype": "Datetime",
+   "label": "Sample Time"
+  },
+  {
+   "fieldname": "spectrometer",
+   "fieldtype": "Link",
+   "label": "Spectrometer",
+   "options": "Foundry Test Equipment"
+  },
+  {
+   "default": "__user",
+   "fieldname": "inspector",
+   "fieldtype": "Link",
+   "label": "Inspector",
+   "options": "User"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_corrective_additions_only_for_re_test_after_rejection_87",
+   "fieldtype": "Section Break",
+   "label": "Corrective Additions (only for re-test after rejection)"
+  },
+  {
+   "fieldname": "corrective_additions",
+   "fieldtype": "Table",
+   "label": "Corrective Additions",
+   "options": "Foundry Heat Correction"
+  },
+  {
+   "fieldname": "correction_stock_entry",
+   "fieldtype": "Link",
+   "label": "Correction Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_chemical_composition_limits_from_metal_grade_88",
+   "fieldtype": "Section Break",
+   "label": "Chemical Composition (limits from Metal Grade)"
+  },
+  {
+   "fieldname": "readings",
+   "fieldtype": "Table",
+   "label": "Readings",
+   "options": "Foundry QC Reading"
+  },
+  {
+   "fieldname": "sb_temperature_slag_89",
+   "fieldtype": "Section Break",
+   "label": "Temperature & Slag"
+  },
+  {
+   "fieldname": "metal_temperature",
+   "fieldtype": "Float",
+   "label": "Metal Temperature (°C)",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "metal_grade.min_pour_temp",
+   "fieldname": "temp_min",
+   "fieldtype": "Float",
+   "label": "Grade Min Temp",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fetch_from": "metal_grade.max_pour_temp",
+   "fieldname": "temp_max",
+   "fieldtype": "Float",
+   "label": "Grade Max Temp",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_90",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "slag_condition",
+   "fieldtype": "Select",
+   "label": "Slag Condition",
+   "options": "\nClean\nAcceptable\nExcess Slag",
+   "reqd": 1
+  },
+  {
+   "fieldname": "spectro_report",
+   "fieldtype": "Attach",
+   "label": "Spectrometer Report"
+  },
+  {
+   "fieldname": "sb_decision_91",
+   "fieldtype": "Section Break",
+   "label": "Decision"
+  },
+  {
+   "bold": 1,
+   "fieldname": "auto_result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "System Evaluation",
+   "no_copy": 1,
+   "options": "\nWithin Spec\nOut of Spec\nIncomplete",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "qc_decision",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Inspector Decision",
+   "options": "\nApproved\nRejected",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_92",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "override_reason",
+   "fieldtype": "Small Text",
+   "label": "Override Reason (approving Out of Spec)"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry Heat QC",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Heat QC",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Heat QC Inspector",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Furnace Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Melting Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "heat",
+ "track_changes": 1
+}

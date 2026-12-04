@@ -1,0 +1,5 @@
+/* desk tweaks for foundry forms: bigger numeric inputs for shop-floor tablets */
+[data-doctype^="Foundry"] .frappe-control[data-fieldtype="Float"] input,
+[data-doctype^="Foundry"] .frappe-control[data-fieldtype="Int"] input { font-size: 15px; font-variant-numeric: tabular-nums; }
+.fdy-alert-block { padding: 10px 14px; border-radius: 8px; background: #fee2e2; color: #991b1b; font-weight: 600; margin-bottom: 10px; }
+.fdy-ok-block { padding: 10px 14px; border-radius: 8px; background: #dcfce7; color: #166534; font-weight: 600; margin-bottom: 10px; }

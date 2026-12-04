@@ -1,0 +1,167 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sales_order",
+  "sales_order_item",
+  "customer",
+  "item_code",
+  "marking",
+  "metal_grade",
+  "production_method",
+  "product_spec",
+  "pattern",
+  "pattern_status",
+  "pending_qty",
+  "fg_stock_qty",
+  "planned_qty",
+  "pour_weight_per_pc",
+  "total_metal_kg",
+  "delivery_date",
+  "work_order"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sales_order_item",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Sales Order Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "marking",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Marking",
+   "options": "\nA\nB\nC"
+  },
+  {
+   "columns": 1,
+   "fieldname": "metal_grade",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Metal Grade",
+   "options": "Foundry Metal Grade"
+  },
+  {
+   "columns": 1,
+   "fieldname": "production_method",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Method",
+   "options": "Machine\nManual"
+  },
+  {
+   "fieldname": "product_spec",
+   "fieldtype": "Link",
+   "label": "Product Specification",
+   "options": "Foundry Product Specification"
+  },
+  {
+   "fieldname": "pattern",
+   "fieldtype": "Link",
+   "label": "Pattern",
+   "options": "Foundry Pattern Register"
+  },
+  {
+   "fieldname": "pattern_status",
+   "fieldtype": "Data",
+   "label": "Pattern Status",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "pending_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Pending Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fg_stock_qty",
+   "fieldtype": "Float",
+   "label": "FG Stock",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "planned_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Plan Qty"
+  },
+  {
+   "fieldname": "pour_weight_per_pc",
+   "fieldtype": "Float",
+   "label": "Pour Wt / Pc (kg)",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "total_metal_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Metal Req. (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "label": "Delivery Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "label": "Foundry Work Order",
+   "no_copy": 1,
+   "options": "Foundry Work Order",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Production Plan Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

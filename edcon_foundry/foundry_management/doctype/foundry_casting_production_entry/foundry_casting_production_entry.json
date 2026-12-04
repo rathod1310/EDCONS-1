@@ -1,0 +1,352 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "CAST-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "heat",
+  "pouring_entry",
+  "work_order",
+  "company",
+  "cb_102",
+  "item_code",
+  "marking",
+  "pattern",
+  "production_method",
+  "posting_date",
+  "sb_cooling_shakeout_103",
+  "cooling_start",
+  "cooling_end",
+  "moulds",
+  "cb_104",
+  "metal_consumed_weight",
+  "casting_weight",
+  "sb_output_105",
+  "total_castings",
+  "good_qty",
+  "rejected_qty",
+  "cb_106",
+  "runner_riser_weight",
+  "rejected_scrap_weight",
+  "weight_variance",
+  "sb_moulding_knockout_workers_piece_rate_107",
+  "moulding_operation",
+  "workers",
+  "sb_result_108",
+  "batch_no",
+  "stock_entry",
+  "cb_109",
+  "metal_cost",
+  "scrap_value",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "heat",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Heat No.",
+   "options": "Foundry Heat Register",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pouring_entry",
+   "fieldtype": "Link",
+   "label": "Pouring Entry",
+   "options": "Foundry Pouring Entry",
+   "reqd": 1
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Work Order",
+   "options": "Foundry Work Order",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "heat.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_102",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "work_order.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.marking",
+   "fieldname": "marking",
+   "fieldtype": "Data",
+   "label": "Marking",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.pattern",
+   "fetch_if_empty": 1,
+   "fieldname": "pattern",
+   "fieldtype": "Link",
+   "label": "Pattern",
+   "options": "Foundry Pattern Register"
+  },
+  {
+   "fetch_from": "work_order.production_method",
+   "fieldname": "production_method",
+   "fieldtype": "Data",
+   "label": "Method",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_cooling_shakeout_103",
+   "fieldtype": "Section Break",
+   "label": "Cooling & Shakeout"
+  },
+  {
+   "fieldname": "cooling_start",
+   "fieldtype": "Datetime",
+   "label": "Cooling Start"
+  },
+  {
+   "fieldname": "cooling_end",
+   "fieldtype": "Datetime",
+   "label": "Cooling End / Shakeout"
+  },
+  {
+   "fieldname": "moulds",
+   "fieldtype": "Int",
+   "label": "Moulds Knocked Out"
+  },
+  {
+   "fieldname": "cb_104",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Auto-filled from the pouring entry; this kg of molten metal is consumed.",
+   "fieldname": "metal_consumed_weight",
+   "fieldtype": "Float",
+   "label": "Poured Metal Consumed (kg)",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "work_order.casting_weight",
+   "fetch_if_empty": 1,
+   "fieldname": "casting_weight",
+   "fieldtype": "Float",
+   "label": "Casting Wt / Pc (kg)"
+  },
+  {
+   "fieldname": "sb_output_105",
+   "fieldtype": "Section Break",
+   "label": "Output"
+  },
+  {
+   "fieldname": "total_castings",
+   "fieldtype": "Float",
+   "label": "Total Castings Separated",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "good_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Good Castings",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rejected_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Rejected Castings"
+  },
+  {
+   "fieldname": "cb_106",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "runner_riser_weight",
+   "fieldtype": "Float",
+   "label": "Runner & Riser Returned (kg)"
+  },
+  {
+   "fieldname": "rejected_scrap_weight",
+   "fieldtype": "Float",
+   "label": "Rejected Casting Weight (kg)"
+  },
+  {
+   "fieldname": "weight_variance",
+   "fieldtype": "Float",
+   "label": "Weight Variance (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_moulding_knockout_workers_piece_rate_107",
+   "fieldtype": "Section Break",
+   "label": "Moulding / Knockout Workers (piece rate)"
+  },
+  {
+   "fieldname": "moulding_operation",
+   "fieldtype": "Link",
+   "label": "Moulding Operation",
+   "options": "Foundry Operation Master"
+  },
+  {
+   "fieldname": "workers",
+   "fieldtype": "Table",
+   "label": "Workers",
+   "options": "Foundry Worker Output"
+  },
+  {
+   "fieldname": "sb_result_108",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Casting Batch Created",
+   "no_copy": 1,
+   "options": "Batch",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_109",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "metal_cost",
+   "fieldtype": "Currency",
+   "label": "Metal Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "scrap_value",
+   "fieldtype": "Currency",
+   "label": "Scrap Credit",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry Casting Production Entry",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Casting Production Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pouring Operator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "work_order",
+ "track_changes": 1
+}

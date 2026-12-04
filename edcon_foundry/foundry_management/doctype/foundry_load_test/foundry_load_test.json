@@ -1,0 +1,334 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "LT-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "work_order",
+  "customer",
+  "sales_order",
+  "item_code",
+  "marking",
+  "cb_134",
+  "batch_no",
+  "heat",
+  "sample_id",
+  "retest_of",
+  "sb_machine_135",
+  "test_machine",
+  "calibration_due",
+  "cb_136",
+  "test_date",
+  "operator",
+  "sb_test_137",
+  "required_load_kn",
+  "required_hold_seconds",
+  "max_deflection_mm",
+  "cb_138",
+  "actual_load_kn",
+  "holding_seconds",
+  "deflection_mm",
+  "cracked",
+  "sb_result_139",
+  "result",
+  "report",
+  "inspector",
+  "cb_140",
+  "remarks",
+  "ncr",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Work Order",
+   "options": "Foundry Work Order",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "work_order.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.sales_order",
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.marking",
+   "fieldname": "marking",
+   "fieldtype": "Data",
+   "label": "Marking",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_134",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Lot / Batch",
+   "options": "Batch",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "batch_no.fdy_heat",
+   "fieldname": "heat",
+   "fieldtype": "Data",
+   "label": "Heat No.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sample_id",
+   "fieldtype": "Data",
+   "label": "Sample Identification",
+   "reqd": 1
+  },
+  {
+   "fieldname": "retest_of",
+   "fieldtype": "Link",
+   "label": "Retest Of",
+   "options": "Foundry Load Test"
+  },
+  {
+   "fieldname": "sb_machine_135",
+   "fieldtype": "Section Break",
+   "label": "Machine"
+  },
+  {
+   "fieldname": "test_machine",
+   "fieldtype": "Link",
+   "label": "Test Machine",
+   "options": "Foundry Test Equipment",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "test_machine.calibration_due_date",
+   "fieldname": "calibration_due",
+   "fieldtype": "Date",
+   "label": "Calibration Due",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_136",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "test_date",
+   "fieldtype": "Date",
+   "label": "Test Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "operator",
+   "fieldtype": "Link",
+   "label": "Operator",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "sb_test_137",
+   "fieldtype": "Section Break",
+   "label": "Test"
+  },
+  {
+   "fieldname": "required_load_kn",
+   "fieldtype": "Float",
+   "label": "Required Load (kN)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "required_hold_seconds",
+   "fieldtype": "Int",
+   "label": "Required Hold (sec)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_deflection_mm",
+   "fieldtype": "Float",
+   "label": "Max Allowed Set (mm)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_138",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "actual_load_kn",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Actual Applied Load (kN)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "holding_seconds",
+   "fieldtype": "Int",
+   "label": "Actual Hold (sec)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "deflection_mm",
+   "fieldtype": "Float",
+   "label": "Measured Set / Deflection (mm)"
+  },
+  {
+   "fieldname": "cracked",
+   "fieldtype": "Check",
+   "label": "Crack / Failure Observed"
+  },
+  {
+   "fieldname": "sb_result_139",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "bold": 1,
+   "fieldname": "result",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Result",
+   "no_copy": 1,
+   "options": "\nPass\nFail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "report",
+   "fieldtype": "Attach",
+   "label": "Test Report"
+  },
+  {
+   "default": "__user",
+   "fieldname": "inspector",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User"
+  },
+  {
+   "fieldname": "cb_140",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "ncr",
+   "fieldtype": "Link",
+   "label": "NCR",
+   "no_copy": 1,
+   "options": "Foundry Non Conformance Report",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry Load Test",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Load Test",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Load Testing Inspector",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "work_order",
+ "track_changes": 1
+}

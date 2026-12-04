@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "work_order",
+  "sales_order",
+  "item_code",
+  "marking",
+  "pattern",
+  "metal_grade",
+  "allocated_weight",
+  "moulds_planned",
+  "actual_pouring_weight",
+  "moulds_poured",
+  "actual_casting_qty"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Work Order",
+   "options": "Foundry Work Order",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "work_order.sales_order",
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fetch_from": "work_order.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Product",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fetch_from": "work_order.marking",
+   "fieldname": "marking",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Marking",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.pattern",
+   "fieldname": "pattern",
+   "fieldtype": "Link",
+   "label": "Pattern",
+   "options": "Foundry Pattern Register",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.metal_grade",
+   "fieldname": "metal_grade",
+   "fieldtype": "Link",
+   "label": "Metal Grade",
+   "options": "Foundry Metal Grade",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "allocated_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Allocated Wt (kg)"
+  },
+  {
+   "columns": 1,
+   "fieldname": "moulds_planned",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Moulds Planned"
+  },
+  {
+   "columns": 1,
+   "fieldname": "actual_pouring_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Poured (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "moulds_poured",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Moulds Poured",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "actual_casting_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Good Castings",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Heat Allocation",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

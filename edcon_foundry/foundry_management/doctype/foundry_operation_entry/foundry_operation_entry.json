@@ -1,0 +1,486 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "OPE-.YY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "work_order",
+  "item_code",
+  "marking",
+  "batch_no",
+  "heat",
+  "company",
+  "cb_110",
+  "operation",
+  "operation_type",
+  "workstation",
+  "is_rework",
+  "posting_date",
+  "shift",
+  "cb_111",
+  "start_time",
+  "end_time",
+  "available_qty",
+  "sb_quantities_112",
+  "input_qty",
+  "accepted_qty",
+  "cb_113",
+  "rejected_qty",
+  "reject_defect",
+  "cb_114",
+  "rework_qty",
+  "pending_qty",
+  "sb_workers_piece_rate_115",
+  "workers",
+  "sb_heat_treatment_116",
+  "ht_batch_no",
+  "ht_furnace",
+  "ht_type",
+  "cb_117",
+  "ht_temperature",
+  "ht_hold_minutes",
+  "ht_cooling_method",
+  "ht_cycle_chart",
+  "sb_painting_118",
+  "paint_type",
+  "paint_colour",
+  "surface_preparation",
+  "cb_119",
+  "coating_microns",
+  "drying_time_min",
+  "sb_consumables_used_paint_grinding_wheels_shot_120",
+  "consumables",
+  "sb_result_121",
+  "inspection_result",
+  "remarks",
+  "cb_122",
+  "reject_stock_entry",
+  "consumable_stock_entry",
+  "consumable_cost",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Work Order",
+   "options": "Foundry Work Order",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "work_order.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.marking",
+   "fieldname": "marking",
+   "fieldtype": "Data",
+   "label": "Marking",
+   "read_only": 1
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Casting Batch",
+   "options": "Batch",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "batch_no.fdy_heat",
+   "fieldname": "heat",
+   "fieldtype": "Data",
+   "label": "Heat No.",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "work_order.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_110",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "operation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Operation",
+   "options": "Foundry Operation Master",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "operation.operation_type",
+   "fieldname": "operation_type",
+   "fieldtype": "Data",
+   "label": "Operation Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workstation",
+   "fieldtype": "Link",
+   "label": "Workstation / Machine",
+   "options": "Workstation"
+  },
+  {
+   "fieldname": "is_rework",
+   "fieldtype": "Check",
+   "label": "Rework Pass"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "\nA\nB\nC\nGeneral"
+  },
+  {
+   "fieldname": "cb_111",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Datetime",
+   "label": "Start"
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Datetime",
+   "label": "End"
+  },
+  {
+   "fieldname": "available_qty",
+   "fieldtype": "Float",
+   "label": "Available for this Operation",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_quantities_112",
+   "fieldtype": "Section Break",
+   "label": "Quantities"
+  },
+  {
+   "bold": 1,
+   "fieldname": "input_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Input Qty",
+   "reqd": 1
+  },
+  {
+   "fieldname": "accepted_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Completed OK"
+  },
+  {
+   "fieldname": "cb_113",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rejected_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Rejected"
+  },
+  {
+   "depends_on": "rejected_qty",
+   "fieldname": "reject_defect",
+   "fieldtype": "Link",
+   "label": "Rejection Defect",
+   "options": "Foundry Defect Master"
+  },
+  {
+   "fieldname": "cb_114",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rework_qty",
+   "fieldtype": "Float",
+   "label": "Sent for Rework"
+  },
+  {
+   "fieldname": "pending_qty",
+   "fieldtype": "Float",
+   "label": "Pending",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_workers_piece_rate_115",
+   "fieldtype": "Section Break",
+   "label": "Workers (piece rate)"
+  },
+  {
+   "fieldname": "workers",
+   "fieldtype": "Table",
+   "label": "Workers",
+   "options": "Foundry Worker Output"
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Heat Treatment'",
+   "fieldname": "sb_heat_treatment_116",
+   "fieldtype": "Section Break",
+   "label": "Heat Treatment"
+  },
+  {
+   "fieldname": "ht_batch_no",
+   "fieldtype": "Data",
+   "label": "HT Batch No."
+  },
+  {
+   "fieldname": "ht_furnace",
+   "fieldtype": "Link",
+   "label": "HT Furnace",
+   "options": "Foundry Furnace Register"
+  },
+  {
+   "fieldname": "ht_type",
+   "fieldtype": "Data",
+   "label": "Treatment Type"
+  },
+  {
+   "fieldname": "cb_117",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ht_temperature",
+   "fieldtype": "Float",
+   "label": "Actual Temperature (°C)"
+  },
+  {
+   "fieldname": "ht_hold_minutes",
+   "fieldtype": "Int",
+   "label": "Actual Holding (min)"
+  },
+  {
+   "fieldname": "ht_cooling_method",
+   "fieldtype": "Data",
+   "label": "Cooling Method"
+  },
+  {
+   "fieldname": "ht_cycle_chart",
+   "fieldtype": "Attach",
+   "label": "Cycle Chart"
+  },
+  {
+   "depends_on": "eval:doc.operation_type=='Painting'",
+   "fieldname": "sb_painting_118",
+   "fieldtype": "Section Break",
+   "label": "Painting"
+  },
+  {
+   "fieldname": "paint_type",
+   "fieldtype": "Data",
+   "label": "Paint Type"
+  },
+  {
+   "fieldname": "paint_colour",
+   "fieldtype": "Data",
+   "label": "Colour"
+  },
+  {
+   "fieldname": "surface_preparation",
+   "fieldtype": "Data",
+   "label": "Surface Preparation"
+  },
+  {
+   "fieldname": "cb_119",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "coating_microns",
+   "fieldtype": "Float",
+   "label": "Measured Coating (µm)"
+  },
+  {
+   "fieldname": "drying_time_min",
+   "fieldtype": "Int",
+   "label": "Drying Time (min)"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_consumables_used_paint_grinding_wheels_shot_120",
+   "fieldtype": "Section Break",
+   "label": "Consumables Used (paint, grinding wheels, shot…)"
+  },
+  {
+   "fieldname": "consumables",
+   "fieldtype": "Table",
+   "label": "Consumables",
+   "options": "Foundry Consumable"
+  },
+  {
+   "fieldname": "sb_result_121",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "inspection_result",
+   "fieldtype": "Select",
+   "label": "Operator Check",
+   "options": "\nOK\nNot OK"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "cb_122",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reject_stock_entry",
+   "fieldtype": "Link",
+   "label": "Rejection Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consumable_stock_entry",
+   "fieldtype": "Link",
+   "label": "Consumable Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consumable_cost",
+   "fieldtype": "Currency",
+   "label": "Consumable Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Foundry Operation Entry",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Operation Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Grinding Supervisor",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Labour Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Visual QC Inspector",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1
+  }
+ ],
+ "search_fields": "work_order,batch_no,operation",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "operation",
+ "track_changes": 1
+}

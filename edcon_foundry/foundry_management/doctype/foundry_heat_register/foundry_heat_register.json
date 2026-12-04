@@ -1,0 +1,575 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "HEAT-.YYYY.-.#####",
+ "creation": "2026-12-04 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "production_date",
+  "shift",
+  "status",
+  "cb_72",
+  "furnace",
+  "furnace_type",
+  "furnace_operator",
+  "operator_name",
+  "cb_73",
+  "metal_grade",
+  "production_method",
+  "heat_qc_status",
+  "mech_test_status",
+  "sb_furnace_charge_actual_batches_deducted_from_stock_on_melting_completed_74",
+  "fetch_charge_batches",
+  "charge",
+  "planned_charge_weight",
+  "cb_75",
+  "total_charge_weight",
+  "charge_cost",
+  "sb_melting_76",
+  "melting_start",
+  "melting_end",
+  "actual_molten_weight",
+  "tap_temperature",
+  "holding_time_min",
+  "cb_77",
+  "power_units_kwh",
+  "fuel_kg",
+  "melting_energy_cost",
+  "metal_recovery_pct",
+  "melt_loss_kg",
+  "correction_weight",
+  "melting_stock_entry",
+  "sb_heat_qc_test_bars_78",
+  "latest_heat_qc",
+  "qc_attempts",
+  "cb_79",
+  "test_bars_created",
+  "sb_allocation_to_work_orders_one_heat_many_compatible_wos_80",
+  "fetch_allocations",
+  "allocations",
+  "sb_pouring_81",
+  "pouring_start",
+  "pouring_end",
+  "cb_82",
+  "total_pouring_weight",
+  "pouring_utilization_pct",
+  "sb_heat_close_metal_balance_83",
+  "residual_metal_weight",
+  "recorded_metal_loss",
+  "other_accounted_weight",
+  "cb_84",
+  "unexplained_variance",
+  "variance_reason",
+  "close_stock_entry",
+  "cb_85",
+  "heat_cost",
+  "cost_per_kg",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "production_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Production Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "\nA\nB\nC\nGeneral"
+  },
+  {
+   "bold": 1,
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nCharge Prepared\nMelting In Progress\nMelting Completed\nHeat QC Pending\nHeat QC Rejected\nReady for Pouring\nPouring In Progress\nPouring Completed\nClosed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_72",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "furnace",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Furnace",
+   "options": "Foundry Furnace Register",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "furnace.furnace_type",
+   "fieldname": "furnace_type",
+   "fieldtype": "Data",
+   "label": "Furnace Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "furnace_operator",
+   "fieldtype": "Link",
+   "label": "Furnace Operator",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "furnace_operator.employee_name",
+   "fieldname": "operator_name",
+   "fieldtype": "Data",
+   "label": "Operator Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_73",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "metal_grade",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Metal Grade",
+   "options": "Foundry Metal Grade",
+   "reqd": 1
+  },
+  {
+   "default": "Machine",
+   "fieldname": "production_method",
+   "fieldtype": "Select",
+   "label": "Production Method",
+   "options": "Machine\nManual\nMixed"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "heat_qc_status",
+   "fieldtype": "Select",
+   "label": "Heat QC",
+   "no_copy": 1,
+   "options": "Pending\nApproved\nRejected",
+   "read_only": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "mech_test_status",
+   "fieldtype": "Select",
+   "label": "QTM Status",
+   "no_copy": 1,
+   "options": "Not Required\nPending\nPassed\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_furnace_charge_actual_batches_deducted_from_stock_on_melting_completed_74",
+   "fieldtype": "Section Break",
+   "label": "Furnace Charge (actual batches – deducted from stock on Melting Completed)"
+  },
+  {
+   "fieldname": "fetch_charge_batches",
+   "fieldtype": "Button",
+   "label": "Suggest Approved RM Batches"
+  },
+  {
+   "fieldname": "charge",
+   "fieldtype": "Table",
+   "label": "Charge",
+   "options": "Foundry Heat Charge"
+  },
+  {
+   "fieldname": "planned_charge_weight",
+   "fieldtype": "Float",
+   "label": "Planned Charge (kg)"
+  },
+  {
+   "fieldname": "cb_75",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_charge_weight",
+   "fieldtype": "Float",
+   "label": "Total Charge (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "charge_cost",
+   "fieldtype": "Currency",
+   "label": "Charge Material Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_melting_76",
+   "fieldtype": "Section Break",
+   "label": "Melting"
+  },
+  {
+   "fieldname": "melting_start",
+   "fieldtype": "Datetime",
+   "label": "Melting Start"
+  },
+  {
+   "fieldname": "melting_end",
+   "fieldtype": "Datetime",
+   "label": "Melting End"
+  },
+  {
+   "bold": 1,
+   "fieldname": "actual_molten_weight",
+   "fieldtype": "Float",
+   "label": "Actual Molten Metal (kg)"
+  },
+  {
+   "fieldname": "tap_temperature",
+   "fieldtype": "Float",
+   "label": "Metal Temperature (°C)"
+  },
+  {
+   "fieldname": "holding_time_min",
+   "fieldtype": "Int",
+   "label": "Holding Time (min)"
+  },
+  {
+   "fieldname": "cb_77",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "power_units_kwh",
+   "fieldtype": "Float",
+   "label": "Power Consumed (kWh)"
+  },
+  {
+   "fieldname": "fuel_kg",
+   "fieldtype": "Float",
+   "label": "Coke / Fuel (kg)"
+  },
+  {
+   "fieldname": "melting_energy_cost",
+   "fieldtype": "Currency",
+   "label": "Power + Fuel + Furnace Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "metal_recovery_pct",
+   "fieldtype": "Percent",
+   "label": "Metal Recovery %",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "melt_loss_kg",
+   "fieldtype": "Float",
+   "label": "Melting Loss (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "correction_weight",
+   "fieldtype": "Float",
+   "label": "Corrective Additions (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "melting_stock_entry",
+   "fieldtype": "Link",
+   "label": "Melting Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_heat_qc_test_bars_78",
+   "fieldtype": "Section Break",
+   "label": "Heat QC & Test Bars"
+  },
+  {
+   "fieldname": "latest_heat_qc",
+   "fieldtype": "Link",
+   "label": "Latest Heat QC",
+   "no_copy": 1,
+   "options": "Foundry Heat QC",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qc_attempts",
+   "fieldtype": "Int",
+   "label": "QC Attempts",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_79",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "test_bars_created",
+   "fieldtype": "Int",
+   "label": "Test Bars Created",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_allocation_to_work_orders_one_heat_many_compatible_wos_80",
+   "fieldtype": "Section Break",
+   "label": "Allocation to Work Orders (one heat → many compatible WOs)"
+  },
+  {
+   "fieldname": "fetch_allocations",
+   "fieldtype": "Button",
+   "label": "Suggest Open Work Orders of this Grade"
+  },
+  {
+   "fieldname": "allocations",
+   "fieldtype": "Table",
+   "label": "Allocations",
+   "options": "Foundry Heat Allocation"
+  },
+  {
+   "fieldname": "sb_pouring_81",
+   "fieldtype": "Section Break",
+   "label": "Pouring"
+  },
+  {
+   "fieldname": "pouring_start",
+   "fieldtype": "Datetime",
+   "label": "Pouring Start",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "pouring_end",
+   "fieldtype": "Datetime",
+   "label": "Pouring End",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_82",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_pouring_weight",
+   "fieldtype": "Float",
+   "label": "Total Poured (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "pouring_utilization_pct",
+   "fieldtype": "Percent",
+   "label": "Pouring Utilization %",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_heat_close_metal_balance_83",
+   "fieldtype": "Section Break",
+   "label": "Heat Close & Metal Balance"
+  },
+  {
+   "fieldname": "residual_metal_weight",
+   "fieldtype": "Float",
+   "label": "Residual Metal → Pigs/Returns (kg)"
+  },
+  {
+   "fieldname": "recorded_metal_loss",
+   "fieldtype": "Float",
+   "label": "Recorded Loss: slag / spill (kg)"
+  },
+  {
+   "fieldname": "other_accounted_weight",
+   "fieldtype": "Float",
+   "label": "Other Accounted (kg)"
+  },
+  {
+   "fieldname": "cb_84",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "unexplained_variance",
+   "fieldtype": "Float",
+   "label": "Unexplained Variance (kg)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance_reason",
+   "fieldtype": "Small Text",
+   "label": "Variance Reason (mandatory if beyond tolerance)"
+  },
+  {
+   "fieldname": "close_stock_entry",
+   "fieldtype": "Link",
+   "label": "Close Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_85",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "heat_cost",
+   "fieldtype": "Currency",
+   "label": "Total Heat Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_per_kg",
+   "fieldtype": "Currency",
+   "label": "Cost per kg Molten",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-04 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Foundry Management",
+ "name": "Foundry Heat Register",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Foundry Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Furnace Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Melting Operator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Heat QC Inspector",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Pouring Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Planner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Management Owner",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "QTM Testing Operator",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Final QC Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Production Supervisor",
+   "share": 1
+  }
+ ],
+ "search_fields": "metal_grade,status,production_date",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
